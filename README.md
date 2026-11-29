@@ -23,31 +23,31 @@ Outer shell envelope: **`95.40 × 65.50 × 46.70 mm`** (excluding `+5.00 mm` dov
 
 | Layer | Component | Z Range (mm) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Base Floor** | `Enclosure_Base` floor | `0.00 – 2.40` | `2.40 mm` solid (6 perimeters @ `0.40 mm`); 4× TPU foot pockets (`2.00 mm` deep) |
-| **Base Pedestals** | 4× Female Pedestals | `2.40 – 8.40` | `Ø6.40 mm` OD, upward `Ø3.00 × 6.00 mm` blind sockets (`Ø4.00 × 1.00 mm` `45°` funnel) |
+| **Base Floor** | `Enclosure_Base` floor | `0.00 – 2.40` | `2.40 mm` solid (6 perimeters @ `0.40 mm`); 4× **`Ø5.20 mm` through-floor snap-foot bores** |
+| **Base Pedestals** | 4× Female Pedestals | `2.40 – 8.40` | `Ø6.40 mm` OD, upward **`Ø2.80 × 6.00 mm`** blind sockets (`Ø3.80 × 1.00 mm` `45°` funnel) |
 | **Tier 0** | **Raspberry Pi 5** + Active Cooler | `8.40 – 9.80` | `85.0 × 56.0 × 1.40 mm`; `Parting Line = 9.80 mm` |
-| **Tier 1 Standoffs** | 4× `19.00 mm` Male-Female Standoffs | `9.80 – 28.80` | `Ø2.10 mm` bottom pin through Pi 5 into Base socket; `Ø3.00 mm` top socket |
+| **Tier 1 Standoffs** | 4× `19.00 mm` Male-Female Standoffs | `9.80 – 28.80` | **`Ø2.30 mm`** bottom pin through Pi 5 into Base socket; **`Ø2.80 mm`** top socket |
 | **Tier 1** | **52Pi P33 (EP-0241)** + P310 NVMe + PoE+ | `28.80 – 30.30` | `88.0 × 56.0 × 1.50 mm` (`+3.00 mm` overhang cleared by `X_in_max = 88.50 mm`) |
-| **Top Retention** | 4× Flanged Locking Plugs | `30.30 – 32.30` | `Ø5.60 × 2.00 mm` cap; `Ø2.10 mm` pin through P33 into `19.00 mm` standoff socket |
+| **Top Retention** | 4× Flanged Locking Plugs | `30.30 – 32.30` | `Ø5.60 × 2.00 mm` cap; **`Ø2.30 mm`** pin through P33 into `19.00 mm` standoff socket |
 | **Lid Roof** | `Enclosure_Lid` + Flat Clamping Bosses | `9.80 – 46.70` | `14.00 mm` upper cavity (`30.30 – 44.30 mm`); `Ø5.60 mm` flat bosses stop at `Z = 32.60 mm` (`0.30 mm` above plug caps) |
 
 ### Option A Segmented Thickened Rabbet Seam Lip
 
 Positive `X`/`Y` shell alignment on 3 opposing port-free sides (`Y+`: `X 2.0..86.0`, `Y-`: `X 48.0..86.0`, `X-`: `Y 2.0..10.0` & `37.0..56.5`):
-- **Base Corbel & Lip:** `45°` inward corbel (`Z = 8.20..9.80`, `1.60 mm` inward to `4.00 mm` local wall) + `1.80 × 2.50 mm` inner lip (`Z = 9.80..12.30`) with `0.80 mm × 45°` top mating chamfer.
-- **Lid Outer Skirt:** `1.90 mm` outer skirt (`Z = 9.80..12.70`), giving `0.30 mm` nominal radial clearance, `+0.40 mm` axial headroom, and `±0.30 mm` longitudinal end clearance with zero overhangs when printed roof-down.
+- **Base Corbel & Lip:** `45°` inward corbel (`Z = 8.20..9.80`, `1.60 mm` inward to `4.00 mm` local wall) + **`1.95 × 2.50 mm`** inner lip (`Z = 9.80..12.30`) with `0.80 mm × 45°` top mating chamfer.
+- **Lid Outer Skirt:** `1.90 mm` outer skirt (`Z = 9.80..12.70`), giving **`0.15 mm` print-verified radial clearance**, `+0.40 mm` axial headroom, and `±0.30 mm` longitudinal end clearance with zero overhangs when printed roof-down.
 
 ![Option A Rabbet Lip and Stacking Column Cutaway](renders/render_rabbet_and_stacking_detail.png)
 
 ## Pre-Print Fit-Test Coupons (`stl/Fit_Test_Coupon.stl` & [enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints))
 
 Print `stl/Fit_Test_Coupon.stl` (~10–15 min, also published as [`Combined_Enclosure_Fit_Test_Coupon.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Combined_Enclosure_Fit_Test_Coupon.stl) in **[enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)**) first to dial in printer tolerances across all 3 enclosure interfaces on one plate:
-1. **Option A Rabbet Mini-Pair:** 3× `18 mm` Base bar segments testing `0.25 / 0.30 / 0.35 mm` radial clearance (marked with 1, 2, 3 notches) + `16 mm` inverted roof-down Lid test gauge.
-2. **Pin & Socket Calibration Strip:** Marked female bores (`Ø2.80 / 3.00 / 3.20 mm`) + marked male pins (`Ø2.00 / 2.10 mm`).
+1. **Option A Rabbet Mini-Pair:** 5× `14 mm` Base bar segments testing `1.85 / 1.80 / 1.75 / 1.95 / 2.10 mm` lips (`0.25 / 0.30 / 0.35 / 0.15 / 0.00 mm` radial clearance, marked with 1–5 notches; `1.95 mm / 0.15 mm` print-verified) + `12 mm` inverted roof-down Lid test gauge.
+2. **Pin & Socket Calibration Strip:** Marked female bores (`Ø2.80 / 3.00 / 3.20 mm`) + 6 marked male pins (`Ø2.00 – Ø2.50 mm`; `Ø2.30` in `Ø2.80 mm` print-verified).
 3. **`15 mm` `Y-` Dovetail Wing + Male Rail Stub:** Validates `tol_k = 0.40 mm`, `tol_y = 0.30 mm`, `0.80 mm` lead-in chamfer, and `0.30 mm` backing-plate clearance.
 
 Additional standalone calibration plates in **[enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)**:
-- **VESA 100×100 M4 Screw Fitting:** [`VESA_M4_Slot_Width_Gauge.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_M4_Slot_Width_Gauge.stl) (`4.30 / 4.60 / 5.00 mm` U-slots + `15 mm` recess step-out walls) and [`VESA_100mm_Dual_Ear_Fit_Jig.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_100mm_Dual_Ear_Fit_Jig.stl) (`100.00 mm` dual-ear pitch jig).
+- **VESA 100×100 M4 Screw Fitting:** [`VESA_M4_Slot_Width_Gauge.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_M4_Slot_Width_Gauge.stl) (`4.30 / 4.60 / 5.00 mm` U-slots + `15 mm` recess step-out walls; `4.30 mm` print-verified, use `M4 × 12–14 mm` screws) and [`VESA_100mm_Dual_Ear_Fit_Jig.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_100mm_Dual_Ear_Fit_Jig.stl) (`100.00 mm` dual-ear pitch jig).
 - **Snap-In Desk Feet (95A TPU & Rigid PLA/PETG/ABS):** [`Feet_Pocket_Test_Block.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Pocket_Test_Block.stl), [`Feet_Test_TPU_95A.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Test_TPU_95A.stl), and [`Feet_Test_Rigid_PLA_PETG_ABS.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Test_Rigid_PLA_PETG_ABS.stl).
 
 ![Combined Fit-Test Coupon](renders/render_fit_test_coupon.png)
@@ -59,13 +59,14 @@ Additional standalone calibration plates in **[enclosure-test-prints](https://gi
 | `stl/Fit_Test_Coupon.stl` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances ([test-print library](https://github.com/Plopli/enclosure-test-prints)) |
 | `stl/Enclosure_Base.stl` | Upright (floor down) | PETG / ABS / ASA | Zero supports |
 | `stl/Enclosure_Lid_PrintOrientation.stl` | Inverted (roof down) | PETG / ABS / ASA | Zero supports; bridges vents cleanly |
-| `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Inverted (`Z_dock = 44.30` down) | PETG / ABS / ASA | Monitor vertical = printer `Z`; `45°` gusset, zero supports |
+| `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Inverted (`Z_dock = 44.30` down) | PETG / ABS / ASA | `4.30 mm` M4 U-slots (`M4 × 12–14 mm` screws); `45°` gusset, zero supports |
 | `stl/Standoffs_19mm_Plate_4x.stl` | Female socket down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/Locking_Plugs_Plate_4x.stl` | Flat cap down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/PSW_Button_Plunger.stl` | Flange down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/Dovetail_Keys_YPlus_Plate_2x.stl` | Back face / upright | PETG / ABS / ASA | Permanent `+Y` interlock keys |
 | `stl/Dovetail_Key_YMinus_Desk.stl` | Upright / back face | PETG / ABS / ASA | Optional flush `-Y` key for desk use |
-| `stl/TPU_Feet_Plate_4x.stl` | Flat pad down | 95A TPU | Optional snap-in desk feet (corrected `0.80 mm` peg; rigid PLA/PETG/ABS variants in [enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)) |
+| `stl/TPU_Feet_Plate_4x.stl` | Flat pad down | 95A TPU | Optional barbed through-floor snap feet (`Ø4.80 mm` neck in `Ø5.20 mm` floor bore) |
+| `stl/Rigid_Feet_Plate_4x.stl` | Flat pad down | PLA / PETG / ABS / ASA | Print-verified split-prong through-floor snap clips (`Ø4.70 mm` neck, `1.10 mm` kerf) |
 
 ## Verification Summary (`verification_report.json`)
 
@@ -74,7 +75,7 @@ Verified via `verify_enclosure.py check` after the final build:
 - **Boolean Collisions:** `0` across shells, boards, docked standoffs, locking plugs, `PSW` plunger, `Y+` dovetail keys, and docked VESA bracket
 - **Blocked Ports / Vents:** `0` across all 9 I/O probes (including `VESA_BenQ_PD2720U_Dock_Docked` clear of `Side_MicroHDMI_Bay`, `Side_Pi5_USBC`, and `Side_P33_LEDs`) and 41 ventilation corridors
 - **Bed-Adhesion Flatness:** `Enclosure_Base.ZMin = 0.0000 mm`, `Enclosure_Lid.ZMax = 46.7000 mm`
-- **Minimum Clearances:** Dovetail & VESA rail flanks `0.2600 mm` (`≥ 0.25 mm`); `PSW` plunger `0.3000 mm` to shells / `0.4000 mm` to `Board_RPi5`; `Board_RTC_Battery_Stowed` `0.3000 mm` to `Enclosure_Lid`; pin-to-socket `0.4500 mm` (`≥ 0.40 mm`); Lid bosses `0.3000 mm` above plug caps (`≥ 0.28 mm`)
+- **Minimum Clearances:** Dovetail & VESA rail flanks `0.2600 mm` (`≥ 0.25 mm`); `PSW` plunger `0.3000 mm` to shells / `0.4000 mm` to `Board_RPi5`; `Board_RTC_Battery_Stowed` `0.3000 mm` to `Enclosure_Lid`; pin-to-socket `0.2500 mm` (`≥ 0.24 mm`); Lid bosses `0.3000 mm` above plug caps (`≥ 0.28 mm`)
 - **Base Floor Integrity:** `0.0000 mm³` missing beneath all 4 female sockets
 
 ## Regenerate & Verify

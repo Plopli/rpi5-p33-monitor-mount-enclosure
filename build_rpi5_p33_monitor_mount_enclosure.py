@@ -138,10 +138,10 @@ LID_BOSS_CLEARANCE = 0.30       # Boss bottom at Z = 32.60
 
 # Option A Segmented Thickened Rabbet Seam Lip
 RABBET_CORBEL_Z0 = 8.20         # 1.60 mm tall 45-deg inward corbel to 4.00 mm local wall
-RABBET_LIP_TH = 1.80            # Base inner lip thickness
+RABBET_LIP_TH = 1.95            # Print-verified Base inner lip thickness
 RABBET_LIP_H = 2.50             # Base lip Z: 9.80..12.30
 RABBET_LIP_CHAMFER = 0.80       # 0.80 mm x 45-deg top mating chamfer
-RABBET_RADIAL_CLR = 0.30        # Nominal radial clearance
+RABBET_RADIAL_CLR = 0.15        # Print-verified linear radial clearance
 RABBET_AXIAL_CLR = 0.40         # Lid skirt pocket Z: 9.80..12.70
 RABBET_SKIRT_TH = 1.90          # Outer Lid skirt thickness (2.40 - 0.50 step)
 RABBET_LONG_CLR = 0.30          # Longitudinal end clearance inside Lid rabbet cuts
@@ -181,7 +181,7 @@ VESA_SCREW_Y = -28.00           # Right-side Ergotron M4 thumbscrew centerline
 VESA_PITCH_Z = 100.00           # VESA 100x100 vertical spacing
 VESA_TOP_Z = 36.30              # Top M4 screw centerline
 VESA_BOT_Z = VESA_TOP_Z - VESA_PITCH_Z  # -63.70
-VESA_SLOT_W = 4.60              # Clears M4 shank + thread
+VESA_SLOT_W = 4.30              # Print-verified 0.15 mm per flank over M4 (Dia 4.00 mm)
 VESA_SLOT_DEPTH = 6.00          # Vertical drop onto thumbscrews
 VESA_TH = 3.00                  # Bracket structural wall thickness
 VESA_DOCK_TOP_Z = Z_LID_IN      # 44.30 (rail top seats against Lid 44.30..46.70 stop cap)
@@ -195,7 +195,7 @@ FOOT_POSITIONS = [
 ]
 
 # Design assertions so tolerances cannot silently regress
-assert SOCK_BORE_R - PIN_R >= 0.45 - 1e-6, "Diametral clearance must be >= 0.90 mm"
+assert SOCK_BORE_R - PIN_R >= 0.25 - 1e-6, "Diametral clearance must be >= 0.50 mm"
 assert SOCK_DEPTH - PIN_ENGAGE >= 1.80 - 1e-6, "Axial socket headroom must be >= 1.80 mm"
 assert SOCK_DEPTH <= STANDOFF_H + 1e-6, "Base socket must not pierce Base floor"
 assert abs((WALL_TH + 1.60) - (RABBET_SKIRT_TH + RABBET_RADIAL_CLR + RABBET_LIP_TH)) < 1e-6
@@ -693,25 +693,22 @@ def build_vesa_dock_docked() -> Part.Shape:
 
 def build_combined_fit_test_coupon() -> Part.Shape:
     """Build combined Fit_Test_Coupon.stl:
-    (a) Option A rabbet lip mini-pair (0.25/0.30/0.35 mm stepped bar + inverted Lid test gauge),
-    (b) canonical pin/socket calibration strip (Dia 2.80/3.00/3.20 bores + Dia 2.00/2.10 pins),
+    (a) 5-step Option A rabbet lip mini-pair (1.85/1.80/1.75/1.95/2.10 mm + 12 mm Lid gauge),
+    (b) extended pin/socket calibration strip (Dia 2.80/3.00/3.20 bores + Dia 2.00..2.50 mm pins),
     (c) 15 mm tall Y- dovetail wing + male rail dock stub.
     """
-    z_axis = FreeCAD.Vector(0, 0, 1)
-
-    # --- (a1) Option A Stepped Rabbet Base Bar (3x 18.0 mm segments = 54.0 mm, X: 0..54) ---
-    # Segment 0: 0.25 mm clr (lip_th=1.85), Seg 1: 0.30 mm clr (1.80), Seg 2: 0.35 mm clr (1.75)
-    seg_w = 18.00
+    # --- (a1) Option A Stepped Rabbet Base Bar (5x 14.0 mm segments = 70.0 mm, X: 0..70) ---
+    seg_w = 14.00
+    lip_ths = (1.85, 1.80, 1.75, 1.95, 2.10)  # 0.25, 0.30, 0.35, 0.15, 0.00 mm nominal clr
     base_floor_h = 2.40
     bar_corbel_h = 1.60
     bar_z_part = base_floor_h + bar_corbel_h  # 4.00
     bar_lip_h = RABBET_LIP_H                  # 2.50 (total Z = 6.50)
 
-    bar_parts = [make_box(0.0, 3.0 * seg_w, -4.40, 0.40, 0.0, base_floor_h - 0.05)]
-    for idx, clr in enumerate((0.25, 0.30, 0.35)):
-        lip_th = WALL_TH + 1.60 - RABBET_SKIRT_TH - clr  # 1.85, 1.80, 1.75
+    bar_parts = [make_box(0.0, len(lip_ths) * seg_w, -4.40, 0.40, 0.0, base_floor_h - 0.05)]
+    for idx, lip_th in enumerate(lip_ths):
         x0 = idx * seg_w + (0.20 if idx > 0 else 0.0)
-        x1 = (idx + 1) * seg_w - (0.20 if idx < 2 else 0.0)
+        x1 = (idx + 1) * seg_w - (0.20 if idx < len(lip_ths) - 1 else 0.0)
         pts = [
             FreeCAD.Vector(0.0, -4.50, 0.0),
             FreeCAD.Vector(0.0, 0.50, 0.0),
@@ -732,16 +729,16 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     rabbet_bar = bar_parts[0]
     for p in bar_parts[1:]:
         rabbet_bar = rabbet_bar.fuse(p)
-    # 1, 2, 3 identification notches along outer back face (Y = -4.50)
-    for idx in range(3):
+    # 1..5 identification notches along outer back face (Y = -4.50)
+    for idx in range(len(lip_ths)):
         cx = (idx + 0.5) * seg_w
         for n in range(idx + 1):
-            nx = cx + (n - idx * 0.5) * 2.2 - 0.5
-            rabbet_bar = rabbet_bar.cut(make_box(nx, nx + 1.0, -4.8, -3.7, -0.1, 1.5))
+            nx = cx + (n - idx * 0.5) * 1.8 - 0.45
+            rabbet_bar = rabbet_bar.cut(make_box(nx, nx + 0.90, -4.8, -3.7, -0.1, 1.5))
     rabbet_bar.translate(FreeCAD.Vector(0.0, 35.00, 0.0))
 
-    # --- (a2) Option A Inverted Roof-Down Lid Gauge (16.0 mm wide, sits flat at Z = 0.00) ---
-    gauge_w = 16.00
+    # --- (a2) Option A Inverted Roof-Down Lid Gauge (12.0 mm wide, sits flat at Z = 0.00) ---
+    gauge_w = 12.00
     gauge_roof = 2.40
     gauge_cavity_h = 3.60
     gauge_skirt_h = RABBET_LIP_H + RABBET_AXIAL_CLR  # 2.90 mm
@@ -757,12 +754,12 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     ]
     g_pts.append(g_pts[0])
     gauge = Part.Face(Part.makePolygon(g_pts)).extrude(FreeCAD.Vector(gauge_w, 0.0, 0.0))
-    gauge.translate(FreeCAD.Vector(60.00, 28.00, 0.0))
+    gauge.translate(FreeCAD.Vector(74.00, 28.00, 0.0))
 
-    # --- (b) Canonical Pin/Socket Calibration Strip (Y: -10..16, X: 0..46) ---
+    # --- (b) Extended Pin/Socket Calibration Strip (Y: -13.2..16, X: 0..49.7) ---
     pin_sock = make_pin_socket_test_coupon(
         bore_radii=(1.40, 1.50, 1.60),
-        pin_radii=(1.00, 1.05),
+        pin_radii=(1.00, 1.05, 1.10, 1.15, 1.20, 1.25),
         sock_depth=SOCK_DEPTH,
         pin_total_h=PI5_PCB_TH + PIN_ENGAGE,
     )
@@ -899,10 +896,15 @@ def main() -> int:
     vesa_dock_print.translate(FreeCAD.Vector(0.0, 0.0, VESA_DOCK_TOP_Z))
     doc.addObject("Part::Feature", "VESA_BenQ_PD2720U_Dock_PrintOrientation").Shape = vesa_dock_print
 
-    # 6. TPU Feet + Pre-Print Combined Fit-Test Coupon
+    # 6. Snap-In Feet (95A TPU + Rigid PLA/PETG/ABS) + Pre-Print Combined Fit-Test Coupon
     doc.addObject("Part::Feature", "TPU_Foot_Single").Shape = foot_shp
     foot_plate = make_plate_grid(foot_shp, cols=2, rows=2, pitch_x=14.0, pitch_y=14.0)
     doc.addObject("Part::Feature", "TPU_Feet_Plate_4x").Shape = foot_plate
+
+    _, rigid_foot_shp = make_tpu_foot_and_cutter(0.0, 0.0, 0.0, floor_th=FLOOR_TH, rigid=True)
+    doc.addObject("Part::Feature", "Rigid_Foot_Single").Shape = rigid_foot_shp
+    rigid_foot_plate = make_plate_grid(rigid_foot_shp, cols=2, rows=2, pitch_x=14.0, pitch_y=14.0)
+    doc.addObject("Part::Feature", "Rigid_Feet_Plate_4x").Shape = rigid_foot_plate
 
     fit_coupon = build_combined_fit_test_coupon()
     doc.addObject("Part::Feature", "Fit_Test_Coupon").Shape = fit_coupon
@@ -946,6 +948,7 @@ def main() -> int:
     export_stl(key_ym_desk, str(stl_dir / "Dovetail_Key_YMinus_Desk.stl"))
     export_stl(vesa_dock_print, str(stl_dir / "VESA_BenQ_PD2720U_Dock_PrintOrientation.stl"))
     export_stl(foot_plate, str(stl_dir / "TPU_Feet_Plate_4x.stl"))
+    export_stl(rigid_foot_plate, str(stl_dir / "Rigid_Feet_Plate_4x.stl"))
     export_stl(fit_coupon, str(stl_dir / "Fit_Test_Coupon.stl"))
 
     # Verification specs: pairs, ports/vents, min-clearance, post-integrity
@@ -1041,8 +1044,8 @@ def main() -> int:
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Board_RPi5", 0.35])
     clearance_checks.append(["Board_RTC_Battery_Stowed", "Enclosure_Lid", 0.25])
     for idx in range(len(MOUNT_HOLES)):
-        clearance_checks.append([docked_st_names[idx], "Enclosure_Base", 0.40])
-        clearance_checks.append([docked_plug_names[idx], docked_st_names[idx], 0.40])
+        clearance_checks.append([docked_st_names[idx], "Enclosure_Base", 0.24])
+        clearance_checks.append([docked_plug_names[idx], docked_st_names[idx], 0.24])
         clearance_checks.append([docked_plug_names[idx], "Enclosure_Lid", 0.28])
     (out_dir / "verify_clearance.json").write_text(json.dumps(clearance_checks, indent=2), encoding="utf-8")
 
