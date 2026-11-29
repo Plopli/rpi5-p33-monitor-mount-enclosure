@@ -39,12 +39,16 @@ Positive `X`/`Y` shell alignment on 3 opposing port-free sides (`Y+`: `X 2.0..86
 
 ![Option A Rabbet Lip and Stacking Column Cutaway](renders/render_rabbet_and_stacking_detail.png)
 
-## Pre-Print Combined Fit-Test Coupon (`stl/Fit_Test_Coupon.stl`)
+## Pre-Print Fit-Test Coupons (`stl/Fit_Test_Coupon.stl` & [enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints))
 
-Print `stl/Fit_Test_Coupon.stl` (~10–15 min) first to dial in printer tolerances across all 3 interfaces on one plate:
+Print `stl/Fit_Test_Coupon.stl` (~10–15 min, also published as [`Combined_Enclosure_Fit_Test_Coupon.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Combined_Enclosure_Fit_Test_Coupon.stl) in **[enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)**) first to dial in printer tolerances across all 3 enclosure interfaces on one plate:
 1. **Option A Rabbet Mini-Pair:** 3× `18 mm` Base bar segments testing `0.25 / 0.30 / 0.35 mm` radial clearance (marked with 1, 2, 3 notches) + `16 mm` inverted roof-down Lid test gauge.
 2. **Pin & Socket Calibration Strip:** Marked female bores (`Ø2.80 / 3.00 / 3.20 mm`) + marked male pins (`Ø2.00 / 2.10 mm`).
 3. **`15 mm` `Y-` Dovetail Wing + Male Rail Stub:** Validates `tol_k = 0.40 mm`, `tol_y = 0.30 mm`, `0.80 mm` lead-in chamfer, and `0.30 mm` backing-plate clearance.
+
+Additional standalone calibration plates in **[enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)**:
+- **VESA 100×100 M4 Screw Fitting:** [`VESA_M4_Slot_Width_Gauge.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_M4_Slot_Width_Gauge.stl) (`4.30 / 4.60 / 5.00 mm` U-slots + `15 mm` recess step-out walls) and [`VESA_100mm_Dual_Ear_Fit_Jig.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/VESA_100mm_Dual_Ear_Fit_Jig.stl) (`100.00 mm` dual-ear pitch jig).
+- **Snap-In Desk Feet (95A TPU & Rigid PLA/PETG/ABS):** [`Feet_Pocket_Test_Block.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Pocket_Test_Block.stl), [`Feet_Test_TPU_95A.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Test_TPU_95A.stl), and [`Feet_Test_Rigid_PLA_PETG_ABS.stl`](https://github.com/Plopli/enclosure-test-prints/blob/main/stl/Feet_Test_Rigid_PLA_PETG_ABS.stl).
 
 ![Combined Fit-Test Coupon](renders/render_fit_test_coupon.png)
 
@@ -52,7 +56,7 @@ Print `stl/Fit_Test_Coupon.stl` (~10–15 min) first to dial in printer toleranc
 
 | STL File | Orientation | Material | Notes |
 | :--- | :--- | :--- | :--- |
-| `stl/Fit_Test_Coupon.stl` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances |
+| `stl/Fit_Test_Coupon.stl` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances ([test-print library](https://github.com/Plopli/enclosure-test-prints)) |
 | `stl/Enclosure_Base.stl` | Upright (floor down) | PETG / ABS / ASA | Zero supports |
 | `stl/Enclosure_Lid_PrintOrientation.stl` | Inverted (roof down) | PETG / ABS / ASA | Zero supports; bridges vents cleanly |
 | `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Inverted (`Z_dock = 44.30` down) | PETG / ABS / ASA | Monitor vertical = printer `Z`; `45°` gusset, zero supports |
@@ -61,7 +65,7 @@ Print `stl/Fit_Test_Coupon.stl` (~10–15 min) first to dial in printer toleranc
 | `stl/PSW_Button_Plunger.stl` | Flange down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/Dovetail_Keys_YPlus_Plate_2x.stl` | Back face / upright | PETG / ABS / ASA | Permanent `+Y` interlock keys |
 | `stl/Dovetail_Key_YMinus_Desk.stl` | Upright / back face | PETG / ABS / ASA | Optional flush `-Y` key for desk use |
-| `stl/TPU_Feet_Plate_4x.stl` | Flat pad down | 95A TPU | Optional snap-in desk feet |
+| `stl/TPU_Feet_Plate_4x.stl` | Flat pad down | 95A TPU | Optional snap-in desk feet (corrected `0.80 mm` peg; rigid PLA/PETG/ABS variants in [enclosure-test-prints](https://github.com/Plopli/enclosure-test-prints)) |
 
 ## Verification Summary (`verification_report.json`)
 
