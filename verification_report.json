@@ -1,0 +1,1088 @@
+{
+  "fcstd": "RPi5_P33_MonitorMount_Enclosure.FCStd",
+  "passed": true,
+  "manifold_failures": [],
+  "collision_count": 0,
+  "collisions": [],
+  "port_failures": [],
+  "port_checks": [
+    {
+      "port": "Front_RJ45",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_USB3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_USB2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_MicroHDMI_Bay",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_Pi5_USBC",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_P33_LEDs",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_MicroSD",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Pi5_STAT_LED",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Pi5_PSW_Plunger",
+      "mode": "ray",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_4",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_5",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Base_Floor_Vent_6",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_4",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Front_Upper_Vent_5",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_4",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_4",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_5",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_5",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Lower_Vent_6",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Rear_Upper_Vent_6",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_YPlus_Vent_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_YPlus_Vent_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Side_YPlus_Vent_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_3",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_4",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_5",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_6",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Main_7",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Front_0",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Front_1",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    },
+    {
+      "port": "Lid_Roof_Vent_Front_2",
+      "mode": "box",
+      "passed": true,
+      "max_obstruction": 0.0,
+      "hits": []
+    }
+  ],
+  "flatness": {
+    "passed": true,
+    "base_zmin": 0.0,
+    "expected_base_zmin": 0.0,
+    "lid_zmax": 46.7,
+    "expected_lid_zmax": 46.7,
+    "failures": []
+  },
+  "clearance_failures": [],
+  "clearance_checks": [
+    {
+      "object_a": "Dovetail_Key_Docked_YP0",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.26,
+      "passed": true
+    },
+    {
+      "object_a": "Dovetail_Key_Docked_YP1",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.26,
+      "passed": true
+    },
+    {
+      "object_a": "VESA_BenQ_PD2720U_Dock_Docked",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.26,
+      "passed": true
+    },
+    {
+      "object_a": "PSW_Button_Plunger_Docked",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "PSW_Button_Plunger_Docked",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "PSW_Button_Plunger_Docked",
+      "object_b": "Board_RPi5",
+      "min_required_mm": 0.35,
+      "actual_distance_mm": 0.4,
+      "passed": true
+    },
+    {
+      "object_a": "Board_RTC_Battery_Stowed",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.25,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "Standoff_T1_Docked_0",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_0",
+      "object_b": "Standoff_T1_Docked_0",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_0",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.28,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "Standoff_T1_Docked_1",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_1",
+      "object_b": "Standoff_T1_Docked_1",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_1",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.28,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "Standoff_T1_Docked_2",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_2",
+      "object_b": "Standoff_T1_Docked_2",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_2",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.28,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    },
+    {
+      "object_a": "Standoff_T1_Docked_3",
+      "object_b": "Enclosure_Base",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_3",
+      "object_b": "Standoff_T1_Docked_3",
+      "min_required_mm": 0.4,
+      "actual_distance_mm": 0.45,
+      "passed": true
+    },
+    {
+      "object_a": "Locking_Plug_Docked_3",
+      "object_b": "Enclosure_Lid",
+      "min_required_mm": 0.28,
+      "actual_distance_mm": 0.3,
+      "passed": true
+    }
+  ],
+  "post_integrity_failures": [],
+  "post_integrity_checks": [
+    {
+      "shell": "Enclosure_Base",
+      "x": 3.5,
+      "y": 3.5,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "shell": "Enclosure_Base",
+      "x": 61.5,
+      "y": 3.5,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "shell": "Enclosure_Base",
+      "x": 3.5,
+      "y": 52.5,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    },
+    {
+      "shell": "Enclosure_Base",
+      "x": 61.5,
+      "y": 52.5,
+      "missing_volume_mm3": 0.0,
+      "passed": true
+    }
+  ],
+  "objects": [
+    {
+      "name": "Board_RPi5",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 48161.5711,
+      "faces": 71,
+      "edges": 180,
+      "bbox": {
+        "xmin": -2.5,
+        "xmax": 88.0,
+        "ymin": -1.43,
+        "ymax": 56.0,
+        "zmin": 5.6,
+        "zmax": 25.6,
+        "dx": 90.5,
+        "dy": 57.43,
+        "dz": 20.0
+      }
+    },
+    {
+      "name": "HAT_52Pi_P33",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 30112.7626,
+      "faces": 40,
+      "edges": 97,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 88.0,
+        "ymin": 0.0,
+        "ymax": 56.0,
+        "zmin": 9.8,
+        "zmax": 40.5,
+        "dx": 88.0,
+        "dy": 56.0,
+        "dz": 30.7
+      }
+    },
+    {
+      "name": "Board_RTC_Battery_Stowed",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1662.5308,
+      "faces": 3,
+      "edges": 3,
+      "bbox": {
+        "xmin": 64.0,
+        "xmax": 85.0,
+        "ymin": 25.5,
+        "ymax": 46.5,
+        "zmin": 39.2,
+        "zmax": 44.0,
+        "dx": 21.0,
+        "dy": 21.0,
+        "dz": 4.8
+      }
+    },
+    {
+      "name": "Enclosure_Base",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 21709.1447,
+      "faces": 162,
+      "edges": 412,
+      "bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 0.0,
+        "zmax": 12.3,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 12.3
+      }
+    },
+    {
+      "name": "Enclosure_Lid",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 42273.0884,
+      "faces": 250,
+      "edges": 703,
+      "bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 9.8,
+        "zmax": 46.7,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 36.9
+      }
+    },
+    {
+      "name": "Standoff_19mm_Single",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 510.7442,
+      "faces": 10,
+      "edges": 15,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 3.0,
+        "ymin": -3.0,
+        "ymax": 3.0,
+        "zmin": 0.0,
+        "zmax": 24.6,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plug_Single",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 67.6492,
+      "faces": 7,
+      "edges": 10,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 2.8,
+        "ymin": -2.8,
+        "ymax": 2.8,
+        "zmin": 0.0,
+        "zmax": 7.7,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "PSW_Button_Plunger_Single",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 88.4484,
+      "faces": 5,
+      "edges": 6,
+      "bbox": {
+        "xmin": -2.95,
+        "xmax": 2.95,
+        "ymin": -2.95,
+        "ymax": 2.95,
+        "zmin": 0.0,
+        "zmax": 5.6,
+        "dx": 5.9,
+        "dy": 5.9,
+        "dz": 5.6
+      }
+    },
+    {
+      "name": "Standoffs_19mm_Plate_4x",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 2042.9767,
+      "faces": 40,
+      "edges": 60,
+      "bbox": {
+        "xmin": -3.0,
+        "xmax": 15.0,
+        "ymin": -3.0,
+        "ymax": 15.0,
+        "zmin": 0.0,
+        "zmax": 24.6,
+        "dx": 18.0,
+        "dy": 18.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plugs_Plate_4x",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 270.5969,
+      "faces": 28,
+      "edges": 40,
+      "bbox": {
+        "xmin": -2.8,
+        "xmax": 14.8,
+        "ymin": -2.8,
+        "ymax": 14.8,
+        "zmin": 0.0,
+        "zmax": 7.7,
+        "dx": 17.6,
+        "dy": 17.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "Standoff_T1_Docked_0",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 510.7442,
+      "faces": 10,
+      "edges": 15,
+      "bbox": {
+        "xmin": 0.5,
+        "xmax": 6.5,
+        "ymin": 0.5,
+        "ymax": 6.5,
+        "zmin": 4.2,
+        "zmax": 28.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plug_Docked_0",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 67.6492,
+      "faces": 7,
+      "edges": 10,
+      "bbox": {
+        "xmin": 0.7,
+        "xmax": 6.3,
+        "ymin": 0.7,
+        "ymax": 6.3,
+        "zmin": 24.6,
+        "zmax": 32.3,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "Standoff_T1_Docked_1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 510.7442,
+      "faces": 10,
+      "edges": 15,
+      "bbox": {
+        "xmin": 58.5,
+        "xmax": 64.5,
+        "ymin": 0.5,
+        "ymax": 6.5,
+        "zmin": 4.2,
+        "zmax": 28.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plug_Docked_1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 67.6492,
+      "faces": 7,
+      "edges": 10,
+      "bbox": {
+        "xmin": 58.7,
+        "xmax": 64.3,
+        "ymin": 0.7,
+        "ymax": 6.3,
+        "zmin": 24.6,
+        "zmax": 32.3,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "Standoff_T1_Docked_2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 510.7442,
+      "faces": 10,
+      "edges": 15,
+      "bbox": {
+        "xmin": 0.5,
+        "xmax": 6.5,
+        "ymin": 49.5,
+        "ymax": 55.5,
+        "zmin": 4.2,
+        "zmax": 28.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plug_Docked_2",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 67.6492,
+      "faces": 7,
+      "edges": 10,
+      "bbox": {
+        "xmin": 0.7,
+        "xmax": 6.3,
+        "ymin": 49.7,
+        "ymax": 55.3,
+        "zmin": 24.6,
+        "zmax": 32.3,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "Standoff_T1_Docked_3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 510.7442,
+      "faces": 10,
+      "edges": 15,
+      "bbox": {
+        "xmin": 58.5,
+        "xmax": 64.5,
+        "ymin": 49.5,
+        "ymax": 55.5,
+        "zmin": 4.2,
+        "zmax": 28.8,
+        "dx": 6.0,
+        "dy": 6.0,
+        "dz": 24.6
+      }
+    },
+    {
+      "name": "Locking_Plug_Docked_3",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 67.6492,
+      "faces": 7,
+      "edges": 10,
+      "bbox": {
+        "xmin": 58.7,
+        "xmax": 64.3,
+        "ymin": 49.7,
+        "ymax": 55.3,
+        "zmin": 24.6,
+        "zmax": 32.3,
+        "dx": 5.6,
+        "dy": 5.6,
+        "dz": 7.7
+      }
+    },
+    {
+      "name": "PSW_Button_Plunger_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 88.4484,
+      "faces": 5,
+      "edges": 6,
+      "bbox": {
+        "xmin": -6.0,
+        "xmax": -0.4,
+        "ymin": 15.8,
+        "ymax": 21.7,
+        "zmin": 8.4,
+        "zmax": 14.3,
+        "dx": 5.6,
+        "dy": 5.9,
+        "dz": 5.9
+      }
+    },
+    {
+      "name": "Dovetail_Key_YPlus_Single",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1710.8726,
+      "faces": 15,
+      "edges": 33,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.3,
+        "ymax": 4.7,
+        "zmin": -0.0,
+        "zmax": 44.3,
+        "dx": 11.2,
+        "dy": 4.4,
+        "dz": 44.3
+      }
+    },
+    {
+      "name": "Dovetail_Keys_YPlus_Plate_2x",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 3421.7452,
+      "faces": 30,
+      "edges": 66,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 21.6,
+        "ymin": 0.3,
+        "ymax": 4.7,
+        "zmin": -0.0,
+        "zmax": 44.3,
+        "dx": 27.2,
+        "dy": 4.4,
+        "dz": 44.3
+      }
+    },
+    {
+      "name": "Dovetail_Key_Docked_YP0",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1710.8726,
+      "faces": 15,
+      "edges": 33,
+      "bbox": {
+        "xmin": 14.4,
+        "xmax": 25.6,
+        "ymin": 61.3,
+        "ymax": 65.7,
+        "zmin": 2.4,
+        "zmax": 46.7,
+        "dx": 11.2,
+        "dy": 4.4,
+        "dz": 44.3
+      }
+    },
+    {
+      "name": "Dovetail_Key_Docked_YP1",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1710.8726,
+      "faces": 15,
+      "edges": 33,
+      "bbox": {
+        "xmin": 62.4,
+        "xmax": 73.6,
+        "ymin": 61.3,
+        "ymax": 65.7,
+        "zmin": 2.4,
+        "zmax": 46.7,
+        "dx": 11.2,
+        "dy": 4.4,
+        "dz": 44.3
+      }
+    },
+    {
+      "name": "Dovetail_Key_YMinus_Desk",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1869.7469,
+      "faces": 13,
+      "edges": 29,
+      "bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.0,
+        "ymax": 4.7,
+        "zmin": 0.0,
+        "zmax": 44.0,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 44.0
+      }
+    },
+    {
+      "name": "VESA_BenQ_PD2720U_Dock_Docked",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 16519.9949,
+      "faces": 91,
+      "edges": 215,
+      "bbox": {
+        "xmin": -23.5,
+        "xmax": 79.0,
+        "ymin": -37.0,
+        "ymax": -4.8,
+        "zmin": -69.7,
+        "zmax": 44.3,
+        "dx": 102.5,
+        "dy": 32.2,
+        "dz": 114.0
+      }
+    },
+    {
+      "name": "VESA_BenQ_PD2720U_Dock_PrintOrientation",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 16519.9949,
+      "faces": 91,
+      "edges": 215,
+      "bbox": {
+        "xmin": -23.5,
+        "xmax": 79.0,
+        "ymin": 4.8,
+        "ymax": 37.0,
+        "zmin": -0.0,
+        "zmax": 114.0,
+        "dx": 102.5,
+        "dy": 32.2,
+        "dz": 114.0
+      }
+    },
+    {
+      "name": "TPU_Foot_Single",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 261.5376,
+      "faces": 6,
+      "edges": 8,
+      "bbox": {
+        "xmin": -5.0,
+        "xmax": 5.0,
+        "ymin": -5.0,
+        "ymax": 5.0,
+        "zmin": 0.0,
+        "zmax": 5.0,
+        "dx": 10.0,
+        "dy": 10.0,
+        "dz": 5.0
+      }
+    },
+    {
+      "name": "TPU_Feet_Plate_4x",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 1046.1504,
+      "faces": 24,
+      "edges": 32,
+      "bbox": {
+        "xmin": -5.0,
+        "xmax": 19.0,
+        "ymin": -5.0,
+        "ymax": 19.0,
+        "zmin": 0.0,
+        "zmax": 5.0,
+        "dx": 24.0,
+        "dy": 24.0,
+        "dz": 5.0
+      }
+    },
+    {
+      "name": "Fit_Test_Coupon",
+      "is_closed": true,
+      "is_valid": true,
+      "volume_mm3": 10567.1649,
+      "faces": 188,
+      "edges": 476,
+      "bbox": {
+        "xmin": 0.0,
+        "xmax": 76.0,
+        "ymin": -2.8,
+        "ymax": 38.0,
+        "zmin": -0.0,
+        "zmax": 15.0,
+        "dx": 76.0,
+        "dy": 40.8,
+        "dz": 15.0
+      }
+    }
+  ]
+}
