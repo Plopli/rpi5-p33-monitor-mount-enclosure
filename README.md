@@ -17,6 +17,8 @@ The enclosure mounts vertically behind the monitor on the right-hand VESA 100×1
 
 ![BenQ PD2720U VESA 100x100 Quick-Release Dock](renders/render_vesa_dock_assembly.png)
 
+> **VESA Bracket Fit Verified:** Physical test mounting on a **BenQ PD2720U + Ergotron VESA 100×100 plate** confirmed exact `100.00 mm` vertical alignment, clean clearance inside the tapered VESA recess, `15.0 mm` step-out proud of the rear monitor casing, and full screw-head clearance past the spine wall and `45°` lower gusset using longer M4 socket-head cap screws (`M4 × 12–14 mm`, DIN 912 / ISO 4762).
+
 ## Hardware Stack & Z-Elevations
 
 Outer shell envelope: **`95.40 × 65.50 × 46.70 mm`** (excluding `+5.00 mm` dovetail wings), `2.40 mm` uniform walls/floor/roof, `R = 3.00 mm` outer vertical fillets, sharp interior cavity (`X: -2.10..88.50 mm`, `Y: -2.10..58.60 mm`).
