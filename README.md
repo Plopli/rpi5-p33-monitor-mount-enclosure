@@ -17,7 +17,10 @@ The enclosure mounts vertically behind the monitor on the right-hand VESA 100×1
 
 ![BenQ PD2720U VESA 100x100 Quick-Release Dock](renders/render_vesa_dock_assembly.png)
 
-> **VESA Bracket Fit Verified:** Physical test mounting on a **BenQ PD2720U + Ergotron VESA 100×100 plate** confirmed exact `100.00 mm` vertical alignment, clean clearance inside the tapered VESA recess, `15.0 mm` step-out proud of the rear monitor casing, and full screw-head clearance past the spine wall and `45°` lower gusset using longer M4 socket-head cap screws (`M4 × 12–14 mm`, DIN 912 / ISO 4762).
+> **VESA Bracket Fit & Bottom Support Cradle:**
+> - **BenQ PD2720U + Ergotron VESA 100×100 Fit:** Verified `100.00 mm` vertical alignment, `15.0 mm` step-out proud of the rear monitor casing, and full screw-head clearance past the spine wall using `M4 × 12–14 mm` DIN 912 socket-head cap screws (`4.30 mm` U-slots).
+> - **Twin-Rail Bottom Support Cradle (`Z = -8.00..0.00 mm`):** Rigid `8.00 mm` thick twin bottom rails (`X = 4.00..23.00` and `65.00..80.00 mm`, plus `Y-` wing support pad) seat directly beneath `Enclosure_Base` (`Z = 0.00 mm`) so gravity carries the full RPi 5 + P33 weight on the bottom cradle while leaving all 7 `Base` floor vents (`X = 27..63 mm`) and the entire `Y-` Micro-HDMI / USB-C / P33 LED wall (`Z = 0..46.7 mm`) completely unobstructed. The vertical male dovetail rail ends at `Z = 43.80 mm` (`0.50 mm` headroom under `Enclosure_Lid`'s `Z = 44.30..46.70` stop cap) so `Enclosure_Base` always seats flush on the cradle and `Enclosure_Lid` seats flush on `Enclosure_Base`.
+> - **Upright Keyhole Mounting (No Enclosure Reprint Needed):** Lower M4 slot opens at `Z = -8.00 mm` (`VESA_BOT_Z = -2.00 mm`); upper M4 slot uses a support-free teardrop keyhole (`Ø10.50 mm` pass-through at `Z = 90.00 mm`, `45°` taper to `4.30 mm` slot at `VESA_TOP_Z = 98.00 mm`) for an `8.00 mm` vertical drop onto both `M4` screws. **Only `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` needs to be reprinted** — existing `Enclosure_Base`, `Enclosure_Lid`, standoffs, locking plugs, and `Y+` keys remain unchanged.
 
 ## Hardware Stack & Z-Elevations
 
@@ -61,7 +64,7 @@ Additional standalone calibration plates in **[enclosure-test-prints](https://gi
 | `stl/Fit_Test_Coupon.stl` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances ([test-print library](https://github.com/Plopli/enclosure-test-prints)) |
 | `stl/Enclosure_Base.stl` | Upright (floor down) | PETG / ABS / ASA | Zero supports |
 | `stl/Enclosure_Lid_PrintOrientation.stl` | Inverted (roof down) | PETG / ABS / ASA | Zero supports; bridges vents cleanly |
-| `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Inverted (`Z_dock = 44.30` down) | PETG / ABS / ASA | `4.30 mm` M4 U-slots (`M4 × 12–14 mm` screws); `45°` gusset, zero supports |
+| `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Upright (cradle flat on plate) | PETG / ABS / ASA | Twin-rail bottom support cradle, `4.30 mm` M4 slots (`M4 × 12–14 mm` screws), zero supports |
 | `stl/Standoffs_19mm_Plate_4x.stl` | Female socket down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/Locking_Plugs_Plate_4x.stl` | Flat cap down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
 | `stl/PSW_Button_Plunger.stl` | Flange down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
@@ -75,7 +78,7 @@ Additional standalone calibration plates in **[enclosure-test-prints](https://gi
 Verified via `verify_enclosure.py check` after the final build:
 - **Manifold Errors:** `0` (`is_closed = true`, `is_valid = true` on all shells, docked hardware, VESA dock, and `Fit_Test_Coupon`)
 - **Boolean Collisions:** `0` across shells, boards, docked standoffs, locking plugs, `PSW` plunger, `Y+` dovetail keys, and docked VESA bracket
-- **Blocked Ports / Vents:** `0` across all 9 I/O probes (including `VESA_BenQ_PD2720U_Dock_Docked` clear of `Side_MicroHDMI_Bay`, `Side_Pi5_USBC`, and `Side_P33_LEDs`) and 41 ventilation corridors
+- **Blocked Ports / Vents:** `0` across all 9 I/O probes (including `VESA_BenQ_PD2720U_Dock_Docked` clear of `Side_MicroHDMI_Bay`, `Side_Pi5_USBC`, `Side_P33_LEDs`, and all 7 `Base_Floor_Vent` corridors down to `Z = -8.5 mm`) and 41 ventilation corridors
 - **Bed-Adhesion Flatness:** `Enclosure_Base.ZMin = 0.0000 mm`, `Enclosure_Lid.ZMax = 46.7000 mm`
 - **Minimum Clearances:** Dovetail & VESA rail flanks `0.2600 mm` (`≥ 0.25 mm`); `PSW` plunger `0.3000 mm` to shells / `0.4000 mm` to `Board_RPi5`; `Board_RTC_Battery_Stowed` `0.3000 mm` to `Enclosure_Lid`; pin-to-socket `0.2500 mm` (`≥ 0.24 mm`); Lid bosses `0.3000 mm` above plug caps (`≥ 0.28 mm`)
 - **Base Floor Integrity:** `0.0000 mm³` missing beneath all 4 female sockets

@@ -383,7 +383,7 @@
     },
     {
       "object_a": "VESA_BenQ_PD2720U_Dock_Docked",
-      "object_b": "Enclosure_Base",
+      "object_b": "Enclosure_Lid",
       "min_required_mm": 0.25,
       "actual_distance_mm": 0.26,
       "passed": true
@@ -993,38 +993,38 @@
       "name": "VESA_BenQ_PD2720U_Dock_Docked",
       "is_closed": true,
       "is_valid": true,
-      "volume_mm3": 16537.086,
-      "faces": 91,
-      "edges": 215,
+      "volume_mm3": 38912.2797,
+      "faces": 89,
+      "edges": 213,
       "bbox": {
         "xmin": -23.5,
-        "xmax": 79.0,
-        "ymin": -37.0,
-        "ymax": -4.8,
-        "zmin": -69.7,
-        "zmax": 44.3,
-        "dx": 102.5,
-        "dy": 32.2,
-        "dz": 114.0
+        "xmax": 80.0,
+        "ymin": -39.0,
+        "ymax": 56.0,
+        "zmin": -8.0,
+        "zmax": 105.0,
+        "dx": 103.5,
+        "dy": 95.0,
+        "dz": 113.0
       }
     },
     {
       "name": "VESA_BenQ_PD2720U_Dock_PrintOrientation",
       "is_closed": true,
       "is_valid": true,
-      "volume_mm3": 16537.086,
-      "faces": 91,
-      "edges": 215,
+      "volume_mm3": 38912.2797,
+      "faces": 89,
+      "edges": 213,
       "bbox": {
         "xmin": -23.5,
-        "xmax": 79.0,
-        "ymin": 4.8,
-        "ymax": 37.0,
-        "zmin": -0.0,
-        "zmax": 114.0,
-        "dx": 102.5,
-        "dy": 32.2,
-        "dz": 114.0
+        "xmax": 80.0,
+        "ymin": -39.0,
+        "ymax": 56.0,
+        "zmin": 0.0,
+        "zmax": 113.0,
+        "dx": 103.5,
+        "dy": 95.0,
+        "dz": 113.0
       }
     },
     {

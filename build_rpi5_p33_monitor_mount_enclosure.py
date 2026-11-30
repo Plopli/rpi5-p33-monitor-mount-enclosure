@@ -176,15 +176,16 @@ DT_YPLUS_XS = [20.00, 68.00]
 DT_YMINUS_X = 68.00
 
 # 1-Piece BenQ PD2720U VESA 100x100 Quick-Release Dock (+Z = Monitor UP)
+VESA_CRADLE_TH = 8.00           # Rigid bottom support cradle & reach spine (Z = -8.00..0.00)
 VESA_PLATE_X = -23.50           # Ergotron steel plate face (15.0 mm step-out before X = -8.50)
-VESA_SCREW_Y = -28.00           # Right-side Ergotron M4 thumbscrew centerline
+VESA_SCREW_Y = -28.00           # Right-side Ergotron M4 socket-head screw centerline
 VESA_PITCH_Z = 100.00           # VESA 100x100 vertical spacing
-VESA_TOP_Z = 36.30              # Top M4 screw centerline
-VESA_BOT_Z = VESA_TOP_Z - VESA_PITCH_Z  # -63.70
+VESA_BOT_Z = -2.00              # Lower M4 screw centerline (bracket bottom Z = -8.00)
+VESA_TOP_Z = VESA_BOT_Z + VESA_PITCH_Z  # 98.00 (bracket top Z = 105.00)
 VESA_SLOT_W = 4.30              # Print-verified 0.15 mm per flank over M4 (Dia 4.00 mm)
 VESA_SLOT_DEPTH = 6.00          # Vertical drop onto thumbscrews
 VESA_TH = 3.00                  # Bracket structural wall thickness
-VESA_DOCK_TOP_Z = Z_LID_IN      # 44.30 (rail top seats against Lid 44.30..46.70 stop cap)
+VESA_DOCK_TOP_Z = Z_LID_IN - 0.50  # 43.80 (0.50 mm headroom under Lid 44.30..46.70 stop cap)
 
 # TPU Foot Positions (strictly inside 2.40 mm floor, clear of pedestals and floor vents)
 FOOT_POSITIONS = [
@@ -598,93 +599,100 @@ def _make_dovetail_male_prism(
 
 
 def build_vesa_dock_docked() -> Part.Shape:
-    """Build 1-piece BenQ PD2720U VESA 100x100 right-side quick-release dock in docked coords."""
+    """Build 1-piece support-free BenQ PD2720U VESA 100x100 dock with twin-rail bottom cradle."""
     x_plate_out = VESA_PLATE_X                  # -23.50 (faces Ergotron steel plate)
     x_plate_in = VESA_PLATE_X + VESA_TH         # -20.50
     x_step_in = x_plate_out + 15.00             # -8.50 (clears tapered 8..14 mm BenQ VESA recess)
     x_step_back = x_step_in - VESA_TH           # -11.50
 
-    y_ear_min = VESA_SCREW_Y - 9.00             # -37.00
+    y_ear_min = VESA_SCREW_Y - 11.00            # -39.00
     y_ear_max = VESA_SCREW_Y + 9.00             # -19.00
     y_step_wall_min = y_ear_max - VESA_TH       # -22.00
     y_spine_out = Y_OUT_MIN - DT_DX - 0.30      # -9.80 (0.30 mm clear of Y- wing outer face)
-    y_spine_back = y_spine_out - VESA_TH        # -12.80
+    y_spine_back = y_spine_out - 6.00           # -15.80 (6.0 mm wide rigid bottom spine)
 
-    z_top = VESA_DOCK_TOP_Z                     # 44.30
-    z_top_ear_bot = VESA_TOP_Z - 6.00           # 30.30
-    z_bot_ear_bot = VESA_BOT_Z - 6.00           # -69.70
-    z_bot_ear_top = VESA_BOT_Z + 8.00           # -55.70
-    z_spine_bot = 24.00                         # Keeps Z: 0..24.00 wide open for HDMI/USB-C cables
+    z_cradle_bot = -VESA_CRADLE_TH              # -8.00 (flat build-plate face)
+    z_cradle_top = 0.00                         # Seats directly beneath Enclosure_Base floor
+    z_flange_top = VESA_TOP_Z + 7.00            # 105.00
+    z_rail_top = VESA_DOCK_TOP_Z                # 43.80 (0.50 mm below Lid 44.30..46.70 stop cap)
 
-    # 1. Top & Bottom VESA Ears with inverted downward-opening U-slots (4.60 x 6.00 mm + R2.30 seat)
-    ear_top = make_box(x_plate_out, x_plate_in, y_ear_min, y_ear_max, z_top_ear_bot, z_top)
-    ear_bot = make_box(x_plate_out, x_plate_in, y_ear_min, y_ear_max, z_bot_ear_bot, z_bot_ear_top)
+    # 1. Continuous Vertical VESA Flange (Z = -8.00..105.00) + 15.0 mm Step-Out Spine
+    flange = make_box(x_plate_out, x_plate_in, y_ear_min, y_ear_max, z_cradle_bot, z_flange_top)
+    vert_spine = make_box(x_plate_out, x_step_in, y_step_wall_min, y_ear_max, z_cradle_bot, z_flange_top)
 
-    def _cut_vesa_u_slot(ear: Part.Shape, z_screw: float, z_ear_b: float) -> Part.Shape:
-        slot_rect = make_box(
-            x_plate_out - 0.5, x_plate_in + 0.5,
-            VESA_SCREW_Y - VESA_SLOT_W / 2.0, VESA_SCREW_Y + VESA_SLOT_W / 2.0,
-            z_ear_b - 0.5, z_screw,
-        )
-        slot_arc = Part.makeCylinder(
-            VESA_SLOT_W / 2.0, VESA_TH + 1.0,
-            FreeCAD.Vector(x_plate_out - 0.5, VESA_SCREW_Y, z_screw), FreeCAD.Vector(1, 0, 0)
-        )
-        return ear.cut(slot_rect).cut(slot_arc)
-
-    ear_top = _cut_vesa_u_slot(ear_top, VESA_TOP_Z, z_top_ear_bot)
-    ear_bot = _cut_vesa_u_slot(ear_bot, VESA_BOT_Z, z_bot_ear_bot)
-
-    # 2. Vertical 100 mm spine + 15.0 mm recess step-out wall + 45-deg lower ear gusset (support-free!)
-    vert_spine = make_box(x_plate_out, x_step_in, y_step_wall_min, y_ear_max, z_bot_ear_bot, z_top)
-    gusset_pts = [
-        FreeCAD.Vector(x_plate_out, 0.0, z_bot_ear_top),
-        FreeCAD.Vector(x_plate_in, 0.0, z_bot_ear_top),
-        FreeCAD.Vector(x_plate_in, 0.0, z_bot_ear_top + 18.0),
-        FreeCAD.Vector(x_plate_out, 0.0, z_bot_ear_top + 18.0),
-    ]
-    # Flare gusset from x_plate_out..x_plate_in across y_ear_min..y_step_wall_min at 45 deg
-    gusset_yz = [
-        FreeCAD.Vector(0.0, y_ear_min, z_bot_ear_top),
-        FreeCAD.Vector(0.0, y_step_wall_min + 0.5, z_bot_ear_top),
-        FreeCAD.Vector(0.0, y_step_wall_min + 0.5, z_bot_ear_top + 16.0),
-    ]
-    gusset_yz.append(gusset_yz[0])
-    gusset = Part.Face(Part.makePolygon(gusset_yz)).extrude(FreeCAD.Vector(VESA_TH, 0.0, 0.0))
-    gusset.translate(FreeCAD.Vector(x_plate_out, 0.0, 0.0))
-
-    # 3. Rightward bridge arm (Y: -22.00..-9.80) + horizontal reach spine (X: -11.50..79.00, Z: 24.0..44.3)
-    right_arm = make_box(x_step_back, x_step_in, y_step_wall_min, y_spine_out, z_spine_bot, z_top)
-    reach_spine = make_box(x_step_back, DT_YMINUS_X + DT_WING_W / 2.0, y_spine_back, y_spine_out, z_spine_bot, z_top)
-
-    # Top stiffening flange (flush at Z = 44.30 -> sits flat on build plate when printed inverted!)
-    top_flange = make_box(
-        x_step_back, DT_YMINUS_X + DT_WING_W / 2.0, y_spine_back - 4.00, y_spine_out, z_top - VESA_TH, z_top
+    # Lower M4 U-slot (open at Z = -8.00, seats at VESA_BOT_Z = -2.00)
+    bot_slot_rect = make_box(
+        x_plate_out - 0.5, x_plate_in + 0.5,
+        VESA_SCREW_Y - VESA_SLOT_W / 2.0, VESA_SCREW_Y + VESA_SLOT_W / 2.0,
+        z_cradle_bot - 0.5, VESA_BOT_Z,
+    )
+    bot_slot_arc = Part.makeCylinder(
+        VESA_SLOT_W / 2.0, VESA_TH + 1.0,
+        FreeCAD.Vector(x_plate_out - 0.5, VESA_SCREW_Y, VESA_BOT_Z), FreeCAD.Vector(1, 0, 0)
     )
 
-    # Open-bottom P33 LED sight notch in reach spine (X: 4.00..20.00, Z: 24.00..34.50, zero overhang!)
-    led_sight_notch = make_box(4.00, 20.00, y_spine_back - 0.5, y_spine_out + 0.5, z_spine_bot - 0.5, 34.50)
+    # Upper M4 teardrop keyhole U-slot (Dia 10.5 mm bore at Z = 90.0 -> 45-deg taper -> 4.30 mm U-slot at Z = 98.0)
+    kh_r = 5.25
+    kh_z = VESA_TOP_Z - 8.00                    # 90.00 (exact 8.00 mm drop matching lower slot)
+    taper_h = kh_r - (VESA_SLOT_W / 2.0)        # 3.10 mm @ 45 deg
+    top_kh_bore = Part.makeCylinder(
+        kh_r, VESA_TH + 1.0,
+        FreeCAD.Vector(x_plate_out - 0.5, VESA_SCREW_Y, kh_z), FreeCAD.Vector(1, 0, 0)
+    )
+    taper_pts = [
+        FreeCAD.Vector(0.0, VESA_SCREW_Y - kh_r, kh_z),
+        FreeCAD.Vector(0.0, VESA_SCREW_Y + kh_r, kh_z),
+        FreeCAD.Vector(0.0, VESA_SCREW_Y + VESA_SLOT_W / 2.0, kh_z + taper_h),
+        FreeCAD.Vector(0.0, VESA_SCREW_Y - VESA_SLOT_W / 2.0, kh_z + taper_h),
+    ]
+    taper_pts.append(taper_pts[0])
+    top_kh_taper = Part.Face(Part.makePolygon(taper_pts)).extrude(FreeCAD.Vector(VESA_TH + 1.0, 0.0, 0.0))
+    top_kh_taper.translate(FreeCAD.Vector(x_plate_out - 0.5, 0.0, 0.0))
+    top_slot_rect = make_box(
+        x_plate_out - 0.5, x_plate_in + 0.5,
+        VESA_SCREW_Y - VESA_SLOT_W / 2.0, VESA_SCREW_Y + VESA_SLOT_W / 2.0,
+        kh_z + taper_h - 0.2, VESA_TOP_Z,
+    )
+    top_slot_arc = Part.makeCylinder(
+        VESA_SLOT_W / 2.0, VESA_TH + 1.0,
+        FreeCAD.Vector(x_plate_out - 0.5, VESA_SCREW_Y, VESA_TOP_Z), FreeCAD.Vector(1, 0, 0)
+    )
 
-    # 4. Vertical rail backing plate (X: 57.00..79.00, Z: 0.00..44.30) + male dovetail rail
+    flange = (
+        flange.cut(bot_slot_rect)
+        .cut(bot_slot_arc)
+        .cut(top_kh_bore)
+        .cut(top_kh_taper)
+        .cut(top_slot_rect)
+        .cut(top_slot_arc)
+    )
+
+    # 2. Flat Bottom Bridge Arm, Reach Spine & Twin-Rail Cradle (Z = -8.00..0.00, clears all 7 floor vents!)
+    right_arm = make_box(x_step_back, x_step_in, y_step_wall_min, y_spine_out + 0.1, z_cradle_bot, z_cradle_top)
+    reach_spine = make_box(x_step_back, 80.00, y_spine_back, y_spine_out, z_cradle_bot, z_cradle_top)
+    rear_cradle_rail = make_box(4.00, 23.00, -12.80, 56.00, z_cradle_bot, z_cradle_top)
+    front_cradle_rail = make_box(65.00, 80.00, -12.80, 56.00, z_cradle_bot, z_cradle_top)
+    wing_support_pad = make_box(57.00, 65.50, -12.80, 10.00, z_cradle_bot, z_cradle_top)
+
+    # 3. Vertical Rail Backing Plate + Male Dovetail Rail (0-deg overhang rising off solid bottom cradle!)
     rail_back = make_box(
         DT_YMINUS_X - DT_WING_W / 2.0,
         DT_YMINUS_X + DT_WING_W / 2.0,
-        y_spine_back,
+        -12.80,
         y_spine_out,
-        0.00,
-        z_top,
+        z_cradle_bot,
+        z_rail_top,
     )
-    male_rail = _make_dovetail_male_prism(height=z_top)
+    male_rail = _make_dovetail_male_prism(height=z_rail_top)
     male_rail.translate(FreeCAD.Vector(DT_YMINUS_X, Y_OUT_MIN - DT_DX, 0.0))
 
     dock = (
-        ear_top.fuse(ear_bot)
-        .fuse(vert_spine)
-        .fuse(gusset)
+        flange.fuse(vert_spine)
         .fuse(right_arm)
         .fuse(reach_spine)
-        .fuse(top_flange)
-        .cut(led_sight_notch)
+        .fuse(rear_cradle_rail)
+        .fuse(front_cradle_rail)
+        .fuse(wing_support_pad)
         .fuse(rail_back)
         .fuse(male_rail)
     )
@@ -892,8 +900,7 @@ def main() -> int:
     doc.addObject("Part::Feature", "VESA_BenQ_PD2720U_Dock_Docked").Shape = vesa_dock_docked
 
     vesa_dock_print = vesa_dock_docked.copy()
-    vesa_dock_print.rotate(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(1, 0, 0), 180.0)
-    vesa_dock_print.translate(FreeCAD.Vector(0.0, 0.0, VESA_DOCK_TOP_Z))
+    vesa_dock_print.translate(FreeCAD.Vector(0.0, 0.0, VESA_CRADLE_TH))
     doc.addObject("Part::Feature", "VESA_BenQ_PD2720U_Dock_PrintOrientation").Shape = vesa_dock_print
 
     # 6. Snap-In Feet (95A TPU + Rigid PLA/PETG/ABS) + Pre-Print Combined Fit-Test Coupon
@@ -1002,7 +1009,12 @@ def main() -> int:
     for ix in range(7):
         vx = 27.3 + ix * 5.5
         ports_spec.append(
-            {"name": f"Base_Floor_Vent_{ix}", "box_min": [vx, 14.5, -0.5], "box_max": [vx + 2.4, 41.5, 2.9]}
+            {
+                "name": f"Base_Floor_Vent_{ix}",
+                "box_min": [vx, 14.5, -8.5],
+                "box_max": [vx + 2.4, 41.5, 2.9],
+                "targets": ["Enclosure_Base", "Enclosure_Lid", "VESA_BenQ_PD2720U_Dock_Docked"],
+            }
         )
     for iy in range(6):
         vy = 13.3 + iy * 5.5
@@ -1038,7 +1050,7 @@ def main() -> int:
     clearance_checks = []
     for kn in docked_key_names:
         clearance_checks.append([kn, "Enclosure_Lid", 0.25])
-    clearance_checks.append(["VESA_BenQ_PD2720U_Dock_Docked", "Enclosure_Base", 0.25])
+    clearance_checks.append(["VESA_BenQ_PD2720U_Dock_Docked", "Enclosure_Lid", 0.25])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Enclosure_Base", 0.25])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Enclosure_Lid", 0.25])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Board_RPi5", 0.35])

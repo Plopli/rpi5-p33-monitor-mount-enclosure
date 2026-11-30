@@ -136,12 +136,17 @@
     "box_min": [
       27.3,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       29.7,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -149,12 +154,17 @@
     "box_min": [
       32.8,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       35.199999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -162,12 +172,17 @@
     "box_min": [
       38.3,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       40.699999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -175,12 +190,17 @@
     "box_min": [
       43.8,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       46.199999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -188,12 +208,17 @@
     "box_min": [
       49.3,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       51.699999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -201,12 +226,17 @@
     "box_min": [
       54.8,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       57.199999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
@@ -214,12 +244,17 @@
     "box_min": [
       60.3,
       14.5,
-      -0.5
+      -8.5
     ],
     "box_max": [
       62.699999999999996,
       41.5,
       2.9
+    ],
+    "targets": [
+      "Enclosure_Base",
+      "Enclosure_Lid",
+      "VESA_BenQ_PD2720U_Dock_Docked"
     ]
   },
   {
