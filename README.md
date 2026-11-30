@@ -2,6 +2,8 @@
 
 Parametric, 100% support-free, zero-hardware 3D-printable 2-tier enclosure (`Enclosure_Base` + `Enclosure_Lid`) with a **1-piece BenQ PD2720U VESA 100×100 right-side quick-release dovetail dock**, **Option A segmented thickened rabbet seam lip**, **Female-Base Pedestal + 19.00 mm Stacking Standoff + Top Locking Plug** mounting stack, and a pre-print **Combined Fit-Test Coupon**.
 
+![RPi 5 + 52Pi P33 enclosure installed behind BenQ PD2720U monitor](images/rpi-p33-monitor-mount-enclosure-installed.jpg)
+
 ![Exploded Assembly View](renders/render_exploded_view.png)
 
 ## Monitor-Mounted Orientation (`+Z` = Monitor UP)
@@ -21,6 +23,14 @@ The enclosure mounts vertically behind the monitor on the right-hand VESA 100×1
 > - **BenQ PD2720U + Ergotron VESA 100×100 Fit:** Verified `100.00 mm` vertical alignment, `15.0 mm` step-out proud of the rear monitor casing, and full screw-head clearance past the spine wall using `M4 × 12–14 mm` DIN 912 socket-head cap screws (`4.30 mm` U-slots).
 > - **Twin-Rail Bottom Support Cradle (`Z = -8.00..0.00 mm`):** Rigid `8.00 mm` thick twin bottom rails (`X = 4.00..23.00` and `65.00..80.00 mm`, plus `Y-` wing support pad) seat directly beneath `Enclosure_Base` (`Z = 0.00 mm`) so gravity carries the full RPi 5 + P33 weight on the bottom cradle while leaving all 7 `Base` floor vents (`X = 27..63 mm`) and the entire `Y-` Micro-HDMI / USB-C / P33 LED wall (`Z = 0..46.7 mm`) completely unobstructed. The vertical male dovetail rail ends at `Z = 43.80 mm` (`0.50 mm` headroom under `Enclosure_Lid`'s `Z = 44.30..46.70` stop cap) so `Enclosure_Base` always seats flush on the cradle and `Enclosure_Lid` seats flush on `Enclosure_Base`.
 > - **Upright Keyhole Mounting (No Enclosure Reprint Needed):** Lower M4 slot opens at `Z = -8.00 mm` (`VESA_BOT_Z = -2.00 mm`); upper M4 slot uses a support-free teardrop keyhole (`Ø10.50 mm` pass-through at `Z = 90.00 mm`, `45°` taper to `4.30 mm` slot at `VESA_TOP_Z = 98.00 mm`) for an `8.00 mm` vertical drop onto both `M4` screws. **Only `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` needs to be reprinted** — existing `Enclosure_Base`, `Enclosure_Lid`, standoffs, locking plugs, and `Y+` keys remain unchanged.
+
+## Physical Print & Build Gallery
+
+| | |
+| :---: | :---: |
+| ![Assembled enclosure on twin-rail VESA 100x100 dock](images/rpi-p33-monitor-mount-enclosure-assembled.jpg)<br>*Assembled enclosure seated on the twin-rail VESA 100×100 bottom cradle* | ![Complete support-free printed part set](images/rpi-p33-monitor-mount-enclosure-set.jpg)<br>*Complete support-free printed part set (dock, Base, Lid, keys, standoffs, plugs, feet)* |
+| ![Open internal stack and ceiling CR2032 cradle](images/rpi-p33-monitor-mount-enclosure-open.jpg)<br>*Open RPi 5 + 52Pi P33 + NVMe stack and Lid ceiling CR2032 C-clip cradle* | ![Sliding Y+ dovetail locking keys and side chimney vents](images/rpi-p33-monitor-mount-enclosure-locking.jpg)<br>*Sliding `Y+` dovetail locking keys and side chimney vents* |
+| ![Merged front PoE RJ45, USB 3.0, USB 2.0 bay and upper vents](images/rpi-p33-monitor-mount-enclosure-ethernet.jpg)<br>*Merged stepped front PoE RJ45 + USB 3.0 + USB 2.0 bay & upper vents* | ![Side Y- USB-C relief pocket, merged Micro-HDMI bay, P33 LED window, and Y- wing](images/rpi-p33-monitor-mount-enclosure-usb.jpg)<br>*`Y-` USB-C relief pocket, merged Micro-HDMI 0+1 bay, P33 LED window & `Y-` dovetail wing* |
 
 ## Hardware Stack & Z-Elevations
 
