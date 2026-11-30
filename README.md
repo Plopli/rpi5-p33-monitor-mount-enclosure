@@ -67,21 +67,23 @@ Additional standalone calibration plates in **[enclosure-test-prints](https://gi
 
 ![Combined Fit-Test Coupon](renders/render_fit_test_coupon.png)
 
-## STL Print Plates (All 100% Support-Free, `ZMin = 0.00 mm`)
+## Print Plates (`stl/` + `step/`, All 100% Support-Free, `ZMin = 0.00 mm`)
 
-| STL File | Orientation | Material | Notes |
+Every 3D-printable part is exported as both a tessellated `.stl` (`0.08 mm` deflection in `stl/`) and an exact B-Rep `.step` (`step/`) from the identical build-plate-oriented solid, plus an AP214 assembled reference (`RPi5_P33_MonitorMount_Enclosure_Assembly.step`):
+
+| Part Stem (`stl/<name>.stl` + `step/<name>.step`) | Orientation | Material | Notes |
 | :--- | :--- | :--- | :--- |
-| `stl/Fit_Test_Coupon.stl` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances ([test-print library](https://github.com/Plopli/enclosure-test-prints)) |
-| `stl/Enclosure_Base.stl` | Upright (floor down) | PETG / ABS / ASA | Zero supports |
-| `stl/Enclosure_Lid_PrintOrientation.stl` | Inverted (roof down) | PETG / ABS / ASA | Zero supports; bridges vents cleanly |
-| `stl/VESA_BenQ_PD2720U_Dock_PrintOrientation.stl` | Upright (cradle flat on plate) | PETG / ABS / ASA | Twin-rail bottom support cradle, `4.30 mm` M4 slots (`M4 × 12–14 mm` screws), zero supports |
-| `stl/Standoffs_19mm_Plate_4x.stl` | Female socket down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
-| `stl/Locking_Plugs_Plate_4x.stl` | Flat cap down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
-| `stl/PSW_Button_Plunger.stl` | Flange down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
-| `stl/Dovetail_Keys_YPlus_Plate_2x.stl` | Back face / upright | PETG / ABS / ASA | Permanent `+Y` interlock keys |
-| `stl/Dovetail_Key_YMinus_Desk.stl` | Upright / back face | PETG / ABS / ASA | Optional flush `-Y` key for desk use |
-| `stl/TPU_Feet_Plate_4x.stl` | Flat pad down | 95A TPU | Optional barbed through-floor snap feet (`Ø4.80 mm` neck in `Ø5.20 mm` floor bore) |
-| `stl/Rigid_Feet_Plate_4x.stl` | Flat pad down | PLA / PETG / ABS / ASA | Print-verified split-prong through-floor snap clips (`Ø4.70 mm` neck, `1.10 mm` kerf) |
+| `Fit_Test_Coupon` | Flat on plate | PETG / ABS / ASA | Print first to verify clearances ([test-print library](https://github.com/Plopli/enclosure-test-prints)) |
+| `Enclosure_Base` | Upright (floor down) | PETG / ABS / ASA | Zero supports |
+| `Enclosure_Lid_PrintOrientation` | Inverted (roof down) | PETG / ABS / ASA | Zero supports; bridges vents cleanly |
+| `VESA_BenQ_PD2720U_Dock_PrintOrientation` | Upright (cradle flat on plate) | PETG / ABS / ASA | Twin-rail bottom support cradle, `4.30 mm` M4 slots (`M4 × 12–14 mm` screws), zero supports |
+| `Standoffs_19mm_Plate_4x` | Female socket down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
+| `Locking_Plugs_Plate_4x` | Flat cap down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
+| `PSW_Button_Plunger` | Flange down | PETG / ABS / ASA | `0.12 – 0.16 mm` layers |
+| `Dovetail_Keys_YPlus_Plate_2x` | Back face / upright | PETG / ABS / ASA | Permanent `+Y` interlock keys |
+| `Dovetail_Key_YMinus_Desk` | Upright / back face | PETG / ABS / ASA | Optional flush `-Y` key for desk use |
+| `TPU_Feet_Plate_4x` | Flat pad down | 95A TPU | Optional barbed through-floor snap feet (`Ø4.80 mm` neck in `Ø5.20 mm` floor bore) |
+| `Rigid_Feet_Plate_4x` | Flat pad down | PLA / PETG / ABS / ASA | Print-verified split-prong through-floor snap clips (`Ø4.70 mm` neck, `1.10 mm` kerf) |
 
 ## Verification Summary (`verification_report.json`)
 
@@ -92,6 +94,7 @@ Verified via `verify_enclosure.py check` after the final build:
 - **Bed-Adhesion Flatness:** `Enclosure_Base.ZMin = 0.0000 mm`, `Enclosure_Lid.ZMax = 46.7000 mm`
 - **Minimum Clearances:** Dovetail & VESA rail flanks `0.2600 mm` (`≥ 0.25 mm`); `PSW` plunger `0.3000 mm` to shells / `0.4000 mm` to `Board_RPi5`; `Board_RTC_Battery_Stowed` `0.3000 mm` to `Enclosure_Lid`; pin-to-socket `0.2500 mm` (`≥ 0.24 mm`); Lid bosses `0.3000 mm` above plug caps (`≥ 0.28 mm`)
 - **Base Floor Integrity:** `0.0000 mm³` missing beneath all 4 female sockets
+- **STL ↔ STEP Parity:** `11/11` paired `stl/` + `step/` files (`isValid() = true`, `Volume > 0`, bounding-box delta `≤ 0.0031 mm` across all parts)
 
 ## Regenerate & Verify
 
@@ -105,6 +108,7 @@ python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- che
   --ports-spec verify_ports.json \
   --min-clearance-json verify_clearance.json \
   --post-integrity-json verify_post_integrity.json \
+  --stl-dir stl --step-dir step \
   --base-zmin 0.0 --lid-zmax 46.7 \
   --output verification_report.json
 python scripts/freecad_runner.py run --script scripts/render_views.py -- render \

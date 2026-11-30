@@ -532,6 +532,361 @@
       "passed": true
     }
   ],
+  "step_parity_failures": [],
+  "step_parity_checks": [
+    {
+      "name": "Dovetail_Key_YMinus_Desk",
+      "stl_bytes": 1684,
+      "step_bytes": 15177,
+      "step_valid": true,
+      "step_volume_mm3": 1869.7469,
+      "stl_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.0,
+        "ymax": 4.7,
+        "zmin": 0.0,
+        "zmax": 44.0,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 44.0
+      },
+      "step_bbox": {
+        "xmin": -5.6,
+        "xmax": 5.6,
+        "ymin": 0.0,
+        "ymax": 4.7,
+        "zmin": 0.0,
+        "zmax": 44.0,
+        "dx": 11.2,
+        "dy": 4.7,
+        "dz": 44.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Dovetail_Keys_YPlus_Plate_2x",
+      "stl_bytes": 3684,
+      "step_bytes": 32162,
+      "step_valid": true,
+      "step_volume_mm3": 3421.7452,
+      "stl_bbox": {
+        "xmin": -5.6,
+        "xmax": 21.6,
+        "ymin": 0.3,
+        "ymax": 4.7,
+        "zmin": -0.0,
+        "zmax": 44.3,
+        "dx": 27.2,
+        "dy": 4.4,
+        "dz": 44.3
+      },
+      "step_bbox": {
+        "xmin": -5.6,
+        "xmax": 21.6,
+        "ymin": 0.3,
+        "ymax": 4.7,
+        "zmin": -0.0,
+        "zmax": 44.3,
+        "dx": 27.2,
+        "dy": 4.4,
+        "dz": 44.3
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Enclosure_Base",
+      "stl_bytes": 736484,
+      "step_bytes": 191221,
+      "step_valid": true,
+      "step_volume_mm3": 21969.6893,
+      "stl_bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 0.0,
+        "zmax": 12.3,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 12.3
+      },
+      "step_bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 0.0,
+        "zmax": 12.3,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 12.3
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Enclosure_Lid_PrintOrientation",
+      "stl_bytes": 248284,
+      "step_bytes": 330961,
+      "step_valid": true,
+      "step_volume_mm3": 42273.0884,
+      "stl_bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 0.0,
+        "zmax": 36.9,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 36.9
+      },
+      "step_bbox": {
+        "xmin": -4.5,
+        "xmax": 90.9,
+        "ymin": -9.5,
+        "ymax": 66.0,
+        "zmin": 0.0,
+        "zmax": 36.9,
+        "dx": 95.4,
+        "dy": 75.5,
+        "dz": 36.9
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Fit_Test_Coupon",
+      "stl_bytes": 929284,
+      "step_bytes": 449387,
+      "step_valid": true,
+      "step_volume_mm3": 11114.0835,
+      "stl_bbox": {
+        "xmin": 0.0,
+        "xmax": 86.0,
+        "ymin": -3.1991,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 86.0,
+        "dy": 41.1991,
+        "dz": 15.0
+      },
+      "step_bbox": {
+        "xmin": 0.0,
+        "xmax": 86.0,
+        "ymin": -3.2,
+        "ymax": 38.0,
+        "zmin": 0.0,
+        "zmax": 15.0,
+        "dx": 86.0,
+        "dy": 41.2,
+        "dz": 15.0
+      },
+      "max_bbox_delta_mm": 0.0009,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Locking_Plugs_Plate_4x",
+      "stl_bytes": 478084,
+      "step_bytes": 24252,
+      "step_valid": true,
+      "step_volume_mm3": 284.244,
+      "stl_bbox": {
+        "xmin": -2.8,
+        "xmax": 14.8,
+        "ymin": -2.7991,
+        "ymax": 14.7991,
+        "zmin": 0.0,
+        "zmax": 7.7,
+        "dx": 17.6,
+        "dy": 17.5983,
+        "dz": 7.7
+      },
+      "step_bbox": {
+        "xmin": -2.8,
+        "xmax": 14.8,
+        "ymin": -2.8,
+        "ymax": 14.8,
+        "zmin": 0.0,
+        "zmax": 7.7,
+        "dx": 17.6,
+        "dy": 17.6,
+        "dz": 7.7
+      },
+      "max_bbox_delta_mm": 0.0017,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "PSW_Button_Plunger",
+      "stl_bytes": 50284,
+      "step_bytes": 5196,
+      "step_valid": true,
+      "step_volume_mm3": 88.4484,
+      "stl_bbox": {
+        "xmin": -2.95,
+        "xmax": 2.95,
+        "ymin": -2.9491,
+        "ymax": 2.9491,
+        "zmin": 0.0,
+        "zmax": 5.6,
+        "dx": 5.9,
+        "dy": 5.8982,
+        "dz": 5.6
+      },
+      "step_bbox": {
+        "xmin": -2.95,
+        "xmax": 2.95,
+        "ymin": -2.95,
+        "ymax": 2.95,
+        "zmin": 0.0,
+        "zmax": 5.6,
+        "dx": 5.9,
+        "dy": 5.9,
+        "dz": 5.6
+      },
+      "max_bbox_delta_mm": 0.0018,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Rigid_Feet_Plate_4x",
+      "stl_bytes": 390884,
+      "step_bytes": 91182,
+      "step_valid": true,
+      "step_volume_mm3": 947.8885,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 19.0,
+        "ymin": -4.9984,
+        "ymax": 18.9984,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 24.0,
+        "dy": 23.9969,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 19.0,
+        "ymin": -5.0,
+        "ymax": 19.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 24.0,
+        "dy": 24.0,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0031,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "Standoffs_19mm_Plate_4x",
+      "stl_bytes": 704884,
+      "step_bytes": 35116,
+      "step_valid": true,
+      "step_volume_mm3": 2078.7217,
+      "stl_bbox": {
+        "xmin": -3.0,
+        "xmax": 15.0,
+        "ymin": -2.9991,
+        "ymax": 14.9991,
+        "zmin": 0.0,
+        "zmax": 24.6,
+        "dx": 18.0,
+        "dy": 17.9981,
+        "dz": 24.6
+      },
+      "step_bbox": {
+        "xmin": -3.0,
+        "xmax": 15.0,
+        "ymin": -3.0,
+        "ymax": 15.0,
+        "zmin": -0.0,
+        "zmax": 24.6,
+        "dx": 18.0,
+        "dy": 18.0,
+        "dz": 24.6
+      },
+      "max_bbox_delta_mm": 0.0019,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "TPU_Feet_Plate_4x",
+      "stl_bytes": 427684,
+      "step_bytes": 24281,
+      "step_valid": true,
+      "step_volume_mm3": 1069.9835,
+      "stl_bbox": {
+        "xmin": -5.0,
+        "xmax": 19.0,
+        "ymin": -4.9984,
+        "ymax": 18.9984,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 24.0,
+        "dy": 23.9969,
+        "dz": 6.45
+      },
+      "step_bbox": {
+        "xmin": -5.0,
+        "xmax": 19.0,
+        "ymin": -5.0,
+        "ymax": 19.0,
+        "zmin": 0.0,
+        "zmax": 6.45,
+        "dx": 24.0,
+        "dy": 24.0,
+        "dz": 6.45
+      },
+      "max_bbox_delta_mm": 0.0031,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "VESA_BenQ_PD2720U_Dock_PrintOrientation",
+      "stl_bytes": 58684,
+      "step_bytes": 97280,
+      "step_valid": true,
+      "step_volume_mm3": 38912.2797,
+      "stl_bbox": {
+        "xmin": -23.5,
+        "xmax": 80.0,
+        "ymin": -39.0,
+        "ymax": 56.0,
+        "zmin": 0.0,
+        "zmax": 113.0,
+        "dx": 103.5,
+        "dy": 95.0,
+        "dz": 113.0
+      },
+      "step_bbox": {
+        "xmin": -23.5,
+        "xmax": 80.0,
+        "ymin": -39.0,
+        "ymax": 56.0,
+        "zmin": 0.0,
+        "zmax": 113.0,
+        "dx": 103.5,
+        "dy": 95.0,
+        "dz": 113.0
+      },
+      "max_bbox_delta_mm": 0.0,
+      "passed": true,
+      "errors": []
+    }
+  ],
   "objects": [
     {
       "name": "Board_RPi5",
