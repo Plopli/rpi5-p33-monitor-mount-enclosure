@@ -95,21 +95,21 @@ Verified via `verify_enclosure.py check` after the final build:
 
 ## Regenerate & Verify
 
-```powershell
-# Point $SKILL to your freecad-electronics-enclosure scripts directory
-$SKILL = "$HOME\.gemini\config\skills\freecad-electronics-enclosure\scripts"
-uv run "$SKILL\freecad_runner.py" run --script build_rpi5_p33_monitor_mount_enclosure.py
-uv run "$SKILL\freecad_runner.py" run --script "$SKILL\verify_enclosure.py" -- check `
-  --fcstd RPi5_P33_MonitorMount_Enclosure.FCStd `
-  --pairs-json verify_pairs.json `
-  --ports-spec verify_ports.json `
-  --min-clearance-json verify_clearance.json `
-  --post-integrity-json verify_post_integrity.json `
-  --base-zmin 0.0 --lid-zmax 46.7 `
+Shared FreeCAD runner, primitives, verifier, and renderer scripts are vendored in `scripts/` from [enclosure-cad-tools](https://github.com/Plopli/enclosure-cad-tools) (requires Python 3.10+ and FreeCAD 1.0+):
+
+```bash
+python scripts/freecad_runner.py run --script build_rpi5_p33_monitor_mount_enclosure.py
+python scripts/freecad_runner.py run --script scripts/verify_enclosure.py -- check \
+  --fcstd RPi5_P33_MonitorMount_Enclosure.FCStd \
+  --pairs-json verify_pairs.json \
+  --ports-spec verify_ports.json \
+  --min-clearance-json verify_clearance.json \
+  --post-integrity-json verify_post_integrity.json \
+  --base-zmin 0.0 --lid-zmax 46.7 \
   --output verification_report.json
-uv run "$SKILL\freecad_runner.py" run --script "$SKILL\render_views.py" -- render `
+python scripts/freecad_runner.py run --script scripts/render_views.py -- render \
   --fcstd RPi5_P33_MonitorMount_Enclosure.FCStd --out-dir renders --views exploded single front side rear top
-uv run "$SKILL\freecad_runner.py" run --script render_details.py
+python scripts/freecad_runner.py run --script render_details.py
 ```
 
 ## License & Support
