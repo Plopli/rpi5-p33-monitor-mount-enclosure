@@ -40,23 +40,18 @@ for _scripts_dir in (
 
 from enclosure_primitives import (  # noqa: E402
     DEFAULT_CORNER_FILLET_R,
-    DEFAULT_FEMALE_BORE_R,
-    DEFAULT_FEMALE_FUNNEL_H,
-    DEFAULT_FEMALE_FUNNEL_R,
-    DEFAULT_PIN_ENGAGE,
-    DEFAULT_PIN_R,
-    DEFAULT_STACK_COLLAR_H,
-    DEFAULT_STACK_COLLAR_R,
-    DEFAULT_STACK_CONE_H,
-    DEFAULT_STACK_TIP_R,
     DEFAULT_WALL_TH,
     dock_dovetail_key_single,
+    dock_dovetail_locking_pin,
     dock_locking_plug,
     dock_stacking_standoff,
     export_assembly_step,
     export_printable_part,
+    get_material_profile,
     make_button_plunger,
-    make_dovetail_key_single,
+    make_dovetail_key_pinned,
+    make_dovetail_locking_pin,
+    make_dovetail_pin_socket,
     make_dovetail_wing,
     make_female_pedestal,
     make_locking_plug,
@@ -65,11 +60,15 @@ from enclosure_primitives import (  # noqa: E402
     make_rounded_rect_prism,
     make_stacking_standoff,
     make_tpu_foot_and_cutter,
+    orient_dovetail_key_flat,
 )
 
 # ---------------------------------------------------------------------------
 # Parametric Mechanical Constants (mm)
 # ---------------------------------------------------------------------------
+MATERIAL_PROFILE = "pla_hw"  # Switch to "engineering_polymer" (UNTESTED) for PETG/ABS/ASA
+_PROF = get_material_profile(MATERIAL_PROFILE)
+
 PI5_PCB_L = 85.00
 PI5_PCB_W = 56.00
 PI5_PCB_TH = 1.40
@@ -121,17 +120,21 @@ LID_INNER_H = 14.00             # Clears 10.2 mm TNK PoE + 9.2 mm GPIO + ~9 mm a
 Z_LID_IN = Z_P33_TOP + LID_INNER_H          # 44.30
 Z_LID_OUT = Z_LID_IN + ROOF_TH              # 46.70
 
-# Female-Base Stacking Tolerances (0.40 mm FDM nozzle)
+# Female-Base Stacking Tolerances (Material Profile)
 PED_R = 3.20                    # Dia 6.40 mm Base pedestal
 PED_COLLAR_R = 4.00
 PED_COLLAR_H = 0.80
-SOCK_BORE_R = DEFAULT_FEMALE_BORE_R         # 1.50 mm (Dia 3.00 mm)
-SOCK_FUNNEL_R = DEFAULT_FEMALE_FUNNEL_R     # 2.00 mm (Dia 4.00 mm mouth)
-SOCK_FUNNEL_H = DEFAULT_FEMALE_FUNNEL_H     # 1.00 mm (45-deg lead-in)
-SOCK_DEPTH = 6.00
+SOCK_BORE_R = float(_PROF["standoff_bore_r"])      # 1.40 mm (Dia 2.80 mm)
+SOCK_FUNNEL_R = float(_PROF["standoff_funnel_r"])  # 1.90 mm (Dia 3.80 mm mouth)
+SOCK_FUNNEL_H = float(_PROF["standoff_funnel_h"])  # 1.00 mm (45-deg lead-in)
+SOCK_DEPTH = float(_PROF["standoff_sock_depth"])   # 6.00 mm
 
-PIN_R = DEFAULT_PIN_R           # 1.05 mm (Dia 2.10 mm)
-PIN_ENGAGE = DEFAULT_PIN_ENGAGE # 4.20 mm inside socket
+PIN_R = float(_PROF["standoff_pin_r"])             # 1.30 mm (Dia 2.60 mm)
+PIN_COLLAR_R = float(_PROF["standoff_collar_r"])   # 1.34 mm (Dia 2.68 mm <= 2.68 mm M2.5 guardrail)
+PIN_COLLAR_H = float(_PROF["standoff_collar_h"])   # 0.04 mm
+PIN_TIP_R = float(_PROF["standoff_pin_tip_r"])     # 0.80 mm (Dia 1.60 mm)
+PIN_CONE_H = float(_PROF["standoff_pin_cone_h"])   # 1.20 mm
+PIN_ENGAGE = float(_PROF["standoff_pin_engage"])   # 4.20 mm inside socket
 PLUG_CAP_R = 2.80               # Dia 5.60 mm cap
 PLUG_CAP_H = 2.00               # Cap top at Z = 32.30
 LID_BOSS_R = 2.80               # Dia 5.60 mm flat clamping boss
@@ -166,15 +169,20 @@ RTC_CLIP_R_IN = 10.80           # +0.30 mm radial clearance around Dia 21.0 mm c
 RTC_CLIP_R_OUT = 12.80          # 2.00 mm radial clip wall
 RTC_CLIP_Z_BOT = 38.50          # Strictly below battery Z_bot (39.20) for zero collision
 
-# Sliding Dovetails (+Y permanent keys; -Y vertical quick-release dock)
+# Sliding Dovetails (+Y flush pinned keys; -Y vertical quick-release dock unpinned)
 DT_WING_W = 22.00
 DT_DX = 5.00
 DT_W_IN = 8.00
 DT_W_OUT = 12.00
+DT_TOL_K = float(_PROF["dovetail_tol_k"])          # 0.20 mm -> exact 11.60 mm outer key width
+DT_TOL_Y = float(_PROF["dovetail_tol_y"])          # 0.30 mm
+DT_CHAMFER = float(_PROF["dovetail_chamfer"])      # 0.80 mm
 DT_BASE_STOP_Z = FLOOR_TH       # 2.40 mm Y+ bottom stop shelf
-DT_KEY_YP_H = Z_LID_OUT - DT_BASE_STOP_Z - 4.50  # 39.80 mm (+4.5 mm pull tab flush at 46.70)
+DT_KEY_YP_H = Z_LID_OUT - DT_BASE_STOP_Z           # 44.30 mm flush key (no pull tab)
 DT_YPLUS_XS = [20.00, 68.00]
 DT_YMINUS_X = 68.00
+DT_PIN_Z_BASE = 7.40                               # Local Z = 5.00; boss stays <= PARTING_Z (9.80)
+DT_PIN_Z_LID = 38.50                               # Local Z = 36.10; clear of roof (44.30) & vents
 
 # 1-Piece BenQ PD2720U VESA 100x100 Quick-Release Dock (+Z = Monitor UP)
 VESA_CRADLE_TH = 8.00           # Rigid bottom support cradle & reach spine (Z = -8.00..0.00)
@@ -197,7 +205,8 @@ FOOT_POSITIONS = [
 ]
 
 # Design assertions so tolerances cannot silently regress
-assert SOCK_BORE_R - PIN_R >= 0.25 - 1e-6, "Diametral clearance must be >= 0.50 mm"
+assert SOCK_BORE_R - PIN_R >= 0.10 - 1e-6, "Diametral clearance must be >= 0.20 mm"
+assert PIN_COLLAR_R <= 1.34 + 1e-6, "M2.5 pass-through collar must stay <= Dia 2.68 mm"
 assert SOCK_DEPTH - PIN_ENGAGE >= 1.80 - 1e-6, "Axial socket headroom must be >= 1.80 mm"
 assert SOCK_DEPTH <= STANDOFF_H + 1e-6, "Base socket must not pierce Base floor"
 assert abs((WALL_TH + 1.60) - (RABBET_SKIRT_TH + RABBET_RADIAL_CLR + RABBET_LIP_TH)) < 1e-6
@@ -444,11 +453,30 @@ def build_base() -> tuple[Part.Shape, Part.Shape]:
         )
         base = base.cut(foot_cutter)
 
-    # Y+ Dovetail wings (2.40 mm bottom stop shelf, wing bottom flush at Z = 0.00)
+    # Y+ Dovetail wings (2.40 mm bottom stop shelf, wing bottom flush at Z = 0.00) + Flush Pin Sockets
     for xc in DT_YPLUS_XS:
         base = base.fuse(
             make_dovetail_wing(xc, Y_OUT_MAX, side=1, z_wing_min=0.0, z_slot_min=DT_BASE_STOP_Z, z_top=PARTING_Z)
         )
+        boss, pc = make_dovetail_pin_socket(
+            xc,
+            Y_OUT_MAX,
+            DT_PIN_Z_BASE,
+            side=1,
+            axis="y",
+            wall_th=WALL_TH,
+            bore_depth=3.90,
+            rear_backing=0.80,
+            boss_w=8.00,
+            boss_h=4.80,
+            corbel_dir="down",
+            z_floor_clamp=Z_FLOOR_TOP,
+            z_roof_clamp=PARTING_Z,
+            material_profile=MATERIAL_PROFILE,
+        )
+        if boss is not None:
+            base = base.fuse(boss)
+        base = base.cut(pc)
 
     # Y- Quick-release dovetail wing (open bottom at Z = 0.00 for vertical drop onto VESA rail)
     base = base.fuse(
@@ -537,13 +565,29 @@ def build_lid() -> Part.Shape:
         vx = 66.00 + ix * 5.50
         lid = lid.cut(make_box(vx, vx + 3.00, 11.00, 20.00, Z_LID_IN - 0.5, Z_LID_OUT + 0.5))
 
-    # Y+ Dovetail wings extending flush to Z_LID_OUT
+    # Y+ Dovetail wings extending flush to Z_LID_OUT + Flush Pin Sockets
     for xc in DT_YPLUS_XS:
         lid = lid.fuse(
             make_dovetail_wing(
                 xc, Y_OUT_MAX, side=1, z_wing_min=PARTING_Z, z_slot_min=PARTING_Z - 0.5, z_top=Z_LID_OUT
             )
         )
+        boss, pc = make_dovetail_pin_socket(
+            xc,
+            Y_OUT_MAX,
+            DT_PIN_Z_LID,
+            side=1,
+            axis="y",
+            wall_th=WALL_TH,
+            boss_w=8.00,
+            boss_h=5.60,
+            corbel_dir="up",
+            z_roof_clamp=Z_LID_IN,
+            material_profile=MATERIAL_PROFILE,
+        )
+        if boss is not None:
+            lid = lid.fuse(boss)
+        lid = lid.cut(pc)
 
     # Y- Quick-release dovetail wing (open 9.80..44.30, capped by solid 2.40 mm top stop at 44.30..46.70)
     ym_wing = make_dovetail_wing(
@@ -567,9 +611,9 @@ def _make_dovetail_male_prism(
     w_inner: float = DT_W_IN,
     w_outer: float = DT_W_OUT,
     dx_wing: float = DT_DX,
-    tol_k: float = 0.40,
-    tol_y: float = 0.30,
-    top_chamfer: float = 0.80,
+    tol_k: float = DT_TOL_K,
+    tol_y: float = DT_TOL_Y,
+    top_chamfer: float = DT_CHAMFER,
 ) -> Part.Shape:
     """Build a vertical male dovetail rail section centered at X=0 in local Y=[0..dx_wing-tol_y]."""
     half_in = (w_inner - 2.0 * tol_k) / 2.0   # 3.60 mm
@@ -768,7 +812,7 @@ def build_combined_fit_test_coupon() -> Part.Shape:
     # --- (b) Extended Pin/Socket Calibration Strip (Y: -13.2..16, X: 0..49.7) ---
     pin_sock = make_pin_socket_test_coupon(
         bore_radii=(1.40, 1.50, 1.60),
-        pin_radii=(1.00, 1.05, 1.10, 1.15, 1.20, 1.25),
+        pin_radii=(1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30),
         sock_depth=SOCK_DEPTH,
         pin_total_h=PI5_PCB_TH + PIN_ENGAGE,
     )
@@ -827,22 +871,25 @@ def main() -> int:
         funnel_h=SOCK_FUNNEL_H,
         sock_depth=SOCK_DEPTH,
         pin_r=PIN_R,
-        collar_r=DEFAULT_STACK_COLLAR_R,
-        collar_h=DEFAULT_STACK_COLLAR_H,
-        tip_r=DEFAULT_STACK_TIP_R,
-        cone_h=DEFAULT_STACK_CONE_H,
+        collar_r=PIN_COLLAR_R,
+        collar_h=PIN_COLLAR_H,
+        tip_r=PIN_TIP_R,
+        cone_h=PIN_CONE_H,
         pcb_hole_r=PCB_HOLE_R,
+        material_profile=MATERIAL_PROFILE,
     )
     plug_single = make_locking_plug(
         pcb_th=P33_PCB_TH,
         shaft_below_pcb=PIN_ENGAGE,
         shaft_r=PIN_R,
-        tip_r=DEFAULT_STACK_TIP_R,
-        cone_h=DEFAULT_STACK_CONE_H,
+        tip_r=PIN_TIP_R,
+        cone_h=PIN_CONE_H,
         cap_r=PLUG_CAP_R,
         cap_h=PLUG_CAP_H,
-        collar_r=DEFAULT_STACK_COLLAR_R,
-        collar_h=DEFAULT_STACK_COLLAR_H,
+        collar_r=PIN_COLLAR_R,
+        collar_h=PIN_COLLAR_H,
+        pcb_hole_r=PCB_HOLE_R,
+        material_profile=MATERIAL_PROFILE,
     )
     psw_plunger = make_button_plunger(
         shaft_r=PSW_SHAFT_R,
@@ -877,22 +924,45 @@ def main() -> int:
     plunger_docked.translate(FreeCAD.Vector(-0.40, PSW_Y, PSW_Z))
     doc.addObject("Part::Feature", "PSW_Button_Plunger_Docked").Shape = plunger_docked
 
-    # 4. Dovetail Keys (2x permanent Y+ keys + 1x standalone Y- desk key)
-    key_yp = make_dovetail_key_single(height=DT_KEY_YP_H)
-    doc.addObject("Part::Feature", "Dovetail_Key_YPlus_Single").Shape = key_yp
-    key_yp_plate = make_plate_grid(key_yp, cols=2, rows=1, pitch_x=16.0, pitch_y=12.0)
+    # 4. Dovetail Keys (2x flush pinned Y+ keys + 4x locking pins + 1x standalone Y- desk key)
+    key_yp = make_dovetail_key_pinned(
+        height=DT_KEY_YP_H,
+        pin_zs=[DT_PIN_Z_BASE - DT_BASE_STOP_Z, DT_PIN_Z_LID - DT_BASE_STOP_Z],
+        w_inner=DT_W_IN,
+        w_outer=DT_W_OUT,
+        dx_wing=DT_DX,
+        material_profile=MATERIAL_PROFILE,
+    )
+    doc.addObject("Part::Feature", "Dovetail_Key_YPlus_Pinned").Shape = key_yp
+    key_yp_plate = make_plate_grid(
+        orient_dovetail_key_flat(key_yp), cols=2, rows=1, pitch_x=16.0, pitch_y=12.0
+    )
     doc.addObject("Part::Feature", "Dovetail_Keys_YPlus_Plate_2x").Shape = key_yp_plate
 
+    dovetail_pin = make_dovetail_locking_pin(material_profile=MATERIAL_PROFILE)
+    doc.addObject("Part::Feature", "Dovetail_Locking_Pin").Shape = dovetail_pin
+    dovetail_pin_plate = make_plate_grid(dovetail_pin, cols=2, rows=2, pitch_x=10.0, pitch_y=10.0)
+    doc.addObject("Part::Feature", "Dovetail_Locking_Pins_Plate_4x").Shape = dovetail_pin_plate
+
     docked_key_names = []
+    docked_pin_names = []
+    pin_to_key_pairs = []
     for idx, xc in enumerate(DT_YPLUS_XS):
         kn = f"Dovetail_Key_Docked_YP{idx}"
         doc.addObject("Part::Feature", kn).Shape = dock_dovetail_key_single(
             key_yp, xc, Y_OUT_MAX, side=1, z_slot=DT_BASE_STOP_Z, axis="y"
         )
         docked_key_names.append(kn)
+        for tag, zp in (("Base", DT_PIN_Z_BASE), ("Lid", DT_PIN_Z_LID)):
+            pn = f"Dovetail_Locking_Pin_Docked_YP{idx}_{tag}"
+            doc.addObject("Part::Feature", pn).Shape = dock_dovetail_locking_pin(
+                dovetail_pin, xc, Y_OUT_MAX, zp, side=1, axis="y"
+            )
+            docked_pin_names.append(pn)
+            pin_to_key_pairs.append((pn, kn, "Enclosure_Base" if tag == "Base" else "Enclosure_Lid"))
 
     # Standalone Y- desk key (44.00 mm tall, top lead-in chamfer, flush bottom for desk stand)
-    key_ym_desk = _make_dovetail_male_prism(height=44.00, top_chamfer=0.80)
+    key_ym_desk = _make_dovetail_male_prism(height=44.00, top_chamfer=DT_CHAMFER)
     key_ym_desk = key_ym_desk.cut(make_box(-5.00, 5.00, -1.00, 0.00, -0.50, 45.00))
     doc.addObject("Part::Feature", "Dovetail_Key_YMinus_Desk").Shape = key_ym_desk
 
@@ -931,7 +1001,8 @@ def main() -> int:
             doc.getObject("Standoff_19mm_Single"),
             doc.getObject("Locking_Plug_Single"),
             doc.getObject("PSW_Button_Plunger_Single"),
-            doc.getObject("Dovetail_Key_YPlus_Single"),
+            doc.getObject("Dovetail_Key_YPlus_Pinned"),
+            doc.getObject("Dovetail_Locking_Pin"),
             doc.getObject("Dovetail_Key_YMinus_Desk"),
             doc.getObject("VESA_BenQ_PD2720U_Dock_Docked"),
         ],
@@ -955,6 +1026,7 @@ def main() -> int:
     export_printable_part(plug_plate, stl_dir, step_dir, "Locking_Plugs_Plate_4x")
     export_printable_part(psw_plunger, stl_dir, step_dir, "PSW_Button_Plunger")
     export_printable_part(key_yp_plate, stl_dir, step_dir, "Dovetail_Keys_YPlus_Plate_2x")
+    export_printable_part(dovetail_pin_plate, stl_dir, step_dir, "Dovetail_Locking_Pins_Plate_4x")
     export_printable_part(key_ym_desk, stl_dir, step_dir, "Dovetail_Key_YMinus_Desk")
     export_printable_part(vesa_dock_print, stl_dir, step_dir, "VESA_BenQ_PD2720U_Dock_PrintOrientation")
     export_printable_part(foot_plate, stl_dir, step_dir, "TPU_Feet_Plate_4x")
@@ -969,6 +1041,7 @@ def main() -> int:
             pairs.append([s, b])
     docked_parts = (
         docked_key_names
+        + docked_pin_names
         + docked_st_names
         + docked_plug_names
         + ["PSW_Button_Plunger_Docked", "VESA_BenQ_PD2720U_Dock_Docked"]
@@ -978,6 +1051,8 @@ def main() -> int:
             pairs.append([d, s])
         for b in mockups:
             pairs.append([d, b])
+    for pn, kn, _ in pin_to_key_pairs:
+        pairs.append([pn, kn])
     for idx in range(len(MOUNT_HOLES)):
         pairs.append([docked_st_names[idx], docked_plug_names[idx]])
     (out_dir / "verify_pairs.json").write_text(json.dumps(pairs, indent=2), encoding="utf-8")
@@ -1052,15 +1127,18 @@ def main() -> int:
     # Min clearance checks
     clearance_checks = []
     for kn in docked_key_names:
-        clearance_checks.append([kn, "Enclosure_Lid", 0.25])
-    clearance_checks.append(["VESA_BenQ_PD2720U_Dock_Docked", "Enclosure_Lid", 0.25])
+        clearance_checks.append([kn, "Enclosure_Lid", 0.07])
+    for pn, kn, sh in pin_to_key_pairs:
+        clearance_checks.append([pn, sh, 0.14])
+        clearance_checks.append([pn, kn, 0.015])
+    clearance_checks.append(["VESA_BenQ_PD2720U_Dock_Docked", "Enclosure_Lid", 0.07])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Enclosure_Base", 0.25])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Enclosure_Lid", 0.25])
     clearance_checks.append(["PSW_Button_Plunger_Docked", "Board_RPi5", 0.35])
     clearance_checks.append(["Board_RTC_Battery_Stowed", "Enclosure_Lid", 0.25])
     for idx in range(len(MOUNT_HOLES)):
-        clearance_checks.append([docked_st_names[idx], "Enclosure_Base", 0.24])
-        clearance_checks.append([docked_plug_names[idx], docked_st_names[idx], 0.24])
+        clearance_checks.append([docked_st_names[idx], "Enclosure_Base", 0.09])
+        clearance_checks.append([docked_plug_names[idx], docked_st_names[idx], 0.09])
         clearance_checks.append([docked_plug_names[idx], "Enclosure_Lid", 0.28])
     (out_dir / "verify_clearance.json").write_text(json.dumps(clearance_checks, indent=2), encoding="utf-8")
 

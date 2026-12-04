@@ -68,6 +68,86 @@
     "Board_RTC_Battery_Stowed"
   ],
   [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Enclosure_Base"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Enclosure_Lid"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Board_RPi5"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "HAT_52Pi_P33"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Board_RTC_Battery_Stowed"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Enclosure_Base"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Enclosure_Lid"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Board_RPi5"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "HAT_52Pi_P33"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Board_RTC_Battery_Stowed"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Enclosure_Base"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Enclosure_Lid"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Board_RPi5"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "HAT_52Pi_P33"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Board_RTC_Battery_Stowed"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Enclosure_Base"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Enclosure_Lid"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Board_RPi5"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "HAT_52Pi_P33"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Board_RTC_Battery_Stowed"
+  ],
+  [
     "Standoff_T1_Docked_0",
     "Enclosure_Base"
   ],
@@ -266,6 +346,22 @@
   [
     "VESA_BenQ_PD2720U_Dock_Docked",
     "Board_RTC_Battery_Stowed"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Dovetail_Key_Docked_YP0"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Dovetail_Key_Docked_YP0"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Dovetail_Key_Docked_YP1"
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Dovetail_Key_Docked_YP1"
   ],
   [
     "Standoff_T1_Docked_0",

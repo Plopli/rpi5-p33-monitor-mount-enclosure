@@ -2,17 +2,57 @@
   [
     "Dovetail_Key_Docked_YP0",
     "Enclosure_Lid",
-    0.25
+    0.07
   ],
   [
     "Dovetail_Key_Docked_YP1",
     "Enclosure_Lid",
-    0.25
+    0.07
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Enclosure_Base",
+    0.14
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Base",
+    "Dovetail_Key_Docked_YP0",
+    0.015
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Enclosure_Lid",
+    0.14
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP0_Lid",
+    "Dovetail_Key_Docked_YP0",
+    0.015
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Enclosure_Base",
+    0.14
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Base",
+    "Dovetail_Key_Docked_YP1",
+    0.015
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Enclosure_Lid",
+    0.14
+  ],
+  [
+    "Dovetail_Locking_Pin_Docked_YP1_Lid",
+    "Dovetail_Key_Docked_YP1",
+    0.015
   ],
   [
     "VESA_BenQ_PD2720U_Dock_Docked",
     "Enclosure_Lid",
-    0.25
+    0.07
   ],
   [
     "PSW_Button_Plunger_Docked",
@@ -37,12 +77,12 @@
   [
     "Standoff_T1_Docked_0",
     "Enclosure_Base",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_0",
     "Standoff_T1_Docked_0",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_0",
@@ -52,12 +92,12 @@
   [
     "Standoff_T1_Docked_1",
     "Enclosure_Base",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_1",
     "Standoff_T1_Docked_1",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_1",
@@ -67,12 +107,12 @@
   [
     "Standoff_T1_Docked_2",
     "Enclosure_Base",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_2",
     "Standoff_T1_Docked_2",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_2",
@@ -82,12 +122,12 @@
   [
     "Standoff_T1_Docked_3",
     "Enclosure_Base",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_3",
     "Standoff_T1_Docked_3",
-    0.24
+    0.09
   ],
   [
     "Locking_Plug_Docked_3",
